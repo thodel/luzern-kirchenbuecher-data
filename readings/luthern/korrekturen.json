@@ -1,4 +1,141 @@
 {
- "doppelt_fotografiert": {"FA29_125.7": [[10, 11], [102, 103], [104, 105]], "FA29_126.1": [[78, 79], [85, 86]]},
- "jahr": [{"bild": "FA29_125.7_p021", "gelesen": "1835", "richtig": "1836", "grund": "Nummern 44–53 und die Blätter davor und danach gehören zu 1836; am Bild noch zu prüfen, ob der Schreiber oder die Lesung irrt"}]
+ "doppelt_fotografiert": {
+  "FA29_125.7": [
+   [
+    10,
+    11
+   ],
+   [
+    102,
+    103
+   ],
+   [
+    104,
+    105
+   ]
+  ],
+  "FA29_126.1": [
+   [
+    78,
+    79
+   ],
+   [
+    85,
+    86
+   ]
+  ],
+  "FA29_125.2": [
+   [
+    12,
+    13
+   ],
+   [
+    38,
+    39
+   ],
+   [
+    59,
+    60,
+    61
+   ],
+   [
+    85,
+    86
+   ],
+   [
+    94,
+    95
+   ],
+   [
+    113,
+    114,
+    115
+   ],
+   [
+    116,
+    117
+   ],
+   [
+    118,
+    119
+   ],
+   [
+    140,
+    141
+   ],
+   [
+    150,
+    151
+   ]
+  ],
+  "FA29_125.3": [
+   [
+    48,
+    49
+   ],
+   [
+    62,
+    63
+   ],
+   [
+    72,
+    73,
+    74
+   ],
+   [
+    86,
+    87
+   ],
+   [
+    90,
+    91
+   ],
+   [
+    100,
+    101,
+    102
+   ],
+   [
+    111,
+    112,
+    113,
+    114
+   ]
+  ],
+  "FA29_125.5": [
+   [
+    11,
+    12
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    37,
+    38
+   ],
+   [
+    42,
+    43
+   ],
+   [
+    46,
+    47
+   ]
+  ]
+ },
+ "jahr": [
+  {
+   "bild": "FA29_125.7_p021",
+   "gelesen": "1835",
+   "richtig": "1836",
+   "grund": "Am Bild geprüft: im Buch steht 1836, die Lesung irrte"
+  }
+ ],
+ "hinweise": [
+  "Taufbücher: Einträge mit Geburtstag ohne Taufdatum (iso 0000-00-00) sind vermutlich ungetauft verstorbene Kinder; Jahr aus geb nehmen, nicht als Lücke zählen",
+  "FA29_126.1: Nr. 1 von 1866 ist der Todesfall vom 31.12.1865 (Bild 52)",
+  "Bei Mehrfachaufnahmen die Aufnahme ohne verdeckenden Zettel verwenden, Zetteltext als Bemerkung behalten"
+ ]
 }
