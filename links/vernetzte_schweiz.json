@@ -22,7 +22,7 @@
   ]
  },
  {
-  "p": "04-0108-10-1",
+  "p": "04-0301-10-1",
   "e": "e5543c6f3c5",
   "g": "wahrscheinlich",
   "why": [
@@ -32,8 +32,8 @@
   ],
   "m": "Basel",
   "q": "ab",
-  "ev": "04-0108-10",
-  "ym": 1851,
+  "ev": "04-0301-10",
+  "ym": 1848,
   "h": false,
   "r": [
    [
@@ -131,55 +131,6 @@
     1886,
     "basel:1886-einwohner-033-E021",
     "— -Walser Maria, Part., 44 Müllerweg."
-   ]
-  ]
- },
- {
-  "p": "11-0094-3-2",
-  "e": "eebd4f0810e",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Meyer–Felber)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "11-0094-3",
-  "ym": 1852,
-  "h": false,
-  "r": [
-   [
-    1877,
-    "basel:1877-einwohner-144-E024",
-    "-Felber Joh., Kaminfegermstr., 2 Leon hardsstapfelberg."
-   ]
-  ]
- },
- {
-  "p": "11-0094-3-2",
-  "e": "e80601c5b30",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Meyer–Felber)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "11-0094-3",
-  "ym": 1852,
-  "h": false,
-  "r": [
-   [
-    1880,
-    "basel:1880-berufe-305-E078",
-    "— Felber Joh., 28 Gerbergässl."
-   ],
-   [
-    1880,
-    "basel:1880-einwohner-166-E037",
-    "— Felber Joh., Kaminfegermeister, 28 Gerbergässl."
    ]
   ]
  },

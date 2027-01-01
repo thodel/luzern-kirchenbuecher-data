@@ -27,7 +27,7 @@
 ## Reihenfolge
 | Woche | Pfarrei | Stand |
 |---|---|---|
-| 1.1.2027 | Luthern | 1834–1875 gelesen, 1781–1860 läuft, 1587–1780 offen |
+| 1.1.2027 | Luthern | 1781–1875 gelesen, dazu Jahrzeitbuch 1850–1867; 1587–1780 und sechs Jahrzeitbücher offen |
 | 4.1.2027 | Zell | geplant, sobald Luthern gelesen ist; FA 29/273–275, Kern 273.1–275.6 (1611–1875), siehe `config/pfarreien.json`; PDFs nötig |
 
 ## Offen

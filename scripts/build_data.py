@@ -26,7 +26,7 @@ for k in sorted(raw):
         ehe=e['typ']=='ehe'; vk=e.get('verk') if date(e.get('verk') or '') else ''
         if ehe:
             a,b=date(vk),date(iso); g=[date(p.get(q) or '') for p in e.get('personen') or [] if p.get('rolle') in('braeutigam','braut') for q in('get','geb')]
-            if b and yq=='pruefen' and y<int(seite['jahr']): yq='nachtrag'                # contracted abroad years before, entered later
+            if b and yq=='pruefen' and y<int(seite.get('jahr') or 0): yq='nachtrag'                # contracted abroad years before, entered later
             elif yq not in('pruefen','nachtrag') and (a and b and not 0<=(b-a).days<=400 or b and any(x and not 15<=(b-x).days/365.25<=90 for x in g)): yq='datum'
         ps=[p for p in e.get('personen') or [] if p.get('vorname') or p.get('nachname')]
         E.append({'id':f"{VK(k)}-{PK(k)}-{i}",'k':k,'t':TYP[e['typ']],'vol':int(VK(k)),'nr':str(e.get('nr') or ''),'d':clean(e.get('datum')),'iso':iso if y and iso[:4]!='0000' else (f'{y}{iso[4:]}' if y else ''),'y':y,'yq':yq,'x':e.get('text',''),'a':e.get('alter'),'box':e.get('box'),'u':e.get('unsicher') or [],'ps':ps,'s':clean(str(seite.get('seitenzahl') or '')),'ort':clean(e.get('trauort') if ehe else e.get('ort')),'verk':vk,'nv':False,'co':clean(e.get('coport')),'cop':e['cop'] if date(e.get('cop') or '') else '','wie':str(e.get('wie') or ''),'geb':e.get('art')=='geburt','begr':e['begr'] if date(e.get('begr') or '') else '','urs':clean(e.get('ursache')),'bem':clean(e.get('bemerkung')),'str':bool(e.get('gestrichen'))})
@@ -393,7 +393,7 @@ index.sort(key=lambda r:(not base(r[2]),base(r[2]),base(r[1]),r[8]))
 out('alias.json',{k:[e,pid[a],pid[b]] for k,(e,a,b) in ALIAS.items()}); out('persons.json',index); out('person.json',persons); out('entries.json',ent); out('pages.json',pages); out('places.json',places)
 multi=sum(len({m['e'] for m in p['ms']})>1 for p in P.values())
 stat={'eintraege':collections.Counter(e['t'] for e in E),'personen':len(P),'nur_register':sum(r[12]=='r' for r in index),'mehrfach':multi,'paare':len(CP),'halbseiten':len(raw),'baende':{v:[*VOL[v],sum(e['vol']==v for e in E)] for v in VOL},'jahre':collections.Counter(str(e['y']//10*10) for e in E if e['y']),'gruende':collections.Counter(w.split(':')[0].split(';')[0][:60] for *_,w in WHY)}
-q={k:checks[k] for k in('zwei','tod','ehe','trautag')}; Z=[(BY[a],BY[b]) for a,b in checks['zwei']]; q['vergleich']={'kinder':len(Z),'datum':sum(a['iso']==b['iso'] for a,b in Z),'nachname':sum(ssim(role(a,'kind')['n'],role(b,'kind')['n']) for a,b in Z)}
+q={k:checks[k] for k in('zwei','tod','ehe','trautag')}; Z=[(BY[a],BY[b]) for a,b in checks['zwei'] if BY[a]['t']=='t']; q['vergleich']={'kinder':len(Z),'datum':sum(a['iso']==b['iso'] for a,b in Z),'nachname':sum(ssim(role(a,'kind')['n'],role(b,'kind')['n']) for a,b in Z)}
 q['mass']=[[*map(str,k),n] for k,n in sorted(MEAS.items(),key=str)]
 json.dump({'stat':stat,'q':q},(ROOT/'readings/.check.json').open('w'),ensure_ascii=False)
 print(json.dumps(stat,ensure_ascii=False)); print({k:len(v) for k,v in q.items()}); print('mögliche Trauungen',pl)

@@ -64,7 +64,9 @@ def years(L,end):
         y=f if f is not None else b
         if y is None: e['_q']='ohne'; stat['ohne Jahr']+=1; continue
         ok=f is None or b is None or f==b
-        if not ok and b is not None and abs(hi-i)<abs(i-lo): y=b
+        if lo is not None and hi is not None and Y[lo]==Y[hi]: y=b=f=Y[lo]; ok=True          # same year before and after: children are listed apart, so months start again within a year
+        elif lo is not None and hi is not None: y=min(max(y,Y[lo]),Y[hi])
+        if not ok and b is not None and abs(hi-i)<abs(i-lo): y=max(b,Y[lo])
         e['iso']=f"{y:04d}{(e.get('iso') or '0000-00-00')[4:]}"; e['_q']='abgeleitet' if ok else 'pruefen'; stat['Jahr abgeleitet' if ok else 'Jahr unsicher']+=1
 for v,b in {b['key']:b for b in BOOKS}.items():
     if b['art']!='gemischt': continue
@@ -75,8 +77,24 @@ for v,b in {b['key']:b for b in BOOKS}.items():
             L=[e for e in raw[k] if e.get('typ') in('taufe','ehe','tod','firmung')]
             if len(ky)==1 and L and not any(re.match(r'1[5-9]',e.get('iso') or '') for e in L) and not(int((L[0].get('iso')or'0000-12')[5:7])>6 and int((L[-1].get('iso')or'0000-01')[5:7])<6):
                 i=next((i for i,e in enumerate(L) if (e.get('iso')or'')[5:7]>'00'),0); L[i]['iso']=f"{ky[0]}{(L[i].get('iso')or'0000-00-00')[4:]}"
-            for e in L: S[e['typ']].append(e)
-    for t,L in S.items(): years(L,1910 if t=='firmung' else end)
+            for e in L: e['_k']=k; S[e['typ']].append(e)
+    for t,L in S.items():
+        cnt=collections.Counter((e['_k'],(e.get('iso') or '')[:4]) for e in L)
+        solid=lambda e:int(e['iso'][:4]) if re.match(r'1[5-9]\d\d',e.get('iso') or '') and cnt[e['_k'],e['iso'][:4]]>=3 else 0
+        if t=='firmung':                                   # a confirmation is one day: the list of names below a heading belongs to its year
+            y=0
+            for e in L:
+                own=re.match(r'1[5-9]\d\d',e.get('iso') or ''); s=solid(e); y=s or y
+                if own: e['_q']='' if s or not y or abs(int(own[0])-y)<=2 else 'pruefen'; stat['Jahr steht da']+=1
+                elif y: e['iso']=f"{y}{(e.get('iso') or '0000-00-00')[4:]}"; e['_q']='abgeleitet'; stat['Jahr abgeleitet']+=1
+                else: e['_q']='ohne'; stat['ohne Jahr']+=1
+            continue
+        part=[[]]; prev=0                                  # the film is not in order: a jump back of more than 20 years starts a new part
+        for k in dict.fromkeys(e['_k'] for e in L):
+            Lk=[e for e in L if e['_k']==k]; ys=sorted(filter(None,map(solid,Lk))); m=ys[len(ys)//2] if ys else 0
+            if m and prev and prev-m>20: part.append([])
+            prev=m or prev; part[-1]+=Lk
+        for q in part: years(q,end)
 # ---------- output ----------
 out={}; halves={}; n=collections.Counter()
 SP={'kehrigäng':''}
@@ -103,6 +121,7 @@ for k in K:
             x['bemerkung']='; '.join(q for q in(e.get('messen'),e.get('betrag') and 'Betrag '+str(e['betrag'])) if q)
             for p in ps: p['rolle']='stifter'
             x['datum']=b['jahre']; x['iso']=''
+        if re.match(r'\d{4}-02-29',x.get('iso') or '') and not date(x['iso']): x['iso']=x['iso'][:8]+'00'; x['_q']='pruefen'; stat['29. Februar in keinem Schaltjahr']+=1
         o.append(x); n[t]+=1
     key=KEY(k); out[key]=[{'typ':'seite','seitenzahl':s.get('fol') or ', '.join(filter(None,s.get('seitenzahl') or []))},*o]
 H={}
