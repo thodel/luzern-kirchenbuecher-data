@@ -1,0 +1,4 @@
+#!/bin/bash
+# readings -> site/data, with tests. $1: checkout of Vernetzte Schweiz
+set -e; cd "$(dirname "$0")/.."
+python3 scripts/normalize.py; python3 scripts/build_data.py | tail -2; python3 scripts/link_vs.py "$1" | tail -3; python3 scripts/finish.py; python3 tests/test_data.py

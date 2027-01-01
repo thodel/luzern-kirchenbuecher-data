@@ -1,18 +1,21 @@
 # Kirchenbücher Kanton Luzern: Personen
 
-Tauf-, Ehe-, Sterbe- und Jahrzeitbücher der Luzerner Pfarreien bis 1875, maschinell gelesen und nach Personen erschlossen. Eine Pfarrei
-pro Woche, Beginn mit Luthern. Aufbau und Regeln wie bei den Kirchenbüchern von Trub und Kallnach.
+Tauf-, Firm-, Ehe-, Sterbe- und Jahrzeitbücher der Luzerner Pfarreien bis 1875, maschinell gelesen (Claude Opus 5.6), von niemandem geprüft,
+nach Personen erschlossen. Eine Pfarrei nach der andern, Beginn mit **Luthern** (Staatsarchiv Luzern, FA 29/124–127).
 
-**Stand 1.1.2027:** Von Luthern liegen 19 Bände vor (1587–1875, dazu Jahrzeitbücher ab 1502). Gelesen wird zuerst das
-Jahrzeitbuch 1850–1867 (FA 29/127.3). Nicht vorhanden: FA 29/126.2 bis 126.4. Noch nichts veröffentlicht.
+Seite: https://thodel.github.io/luzern-kirchenbuecher-data/ (ohne Seitenbilder: Rechte nicht geklärt).
 
 | Ort | Inhalt |
 |---|---|
-| `config/pfarreien.json` | Pfarreien und Bände: Signatur, Art, Jahre, Vorlage, Stand |
-| `prompts/` | Lesevorlagen je Buchart (bisher `jahrzeit.md`) |
-| `scripts/seiten.py` | PDF des Lesesaals → Ausschnitt des aufgeschlagenen Buchs |
+| `config/pfarreien.json` | Pfarreien und Bände: Signatur, Art, Jahre, Vorlage |
+| `prompts/` | Lesevorlagen: `tabelle.md` (gedruckte Formulare ab 1834), `alt.md` (1587–1860), `jahrzeit.md` |
+| `scripts/seiten.py`, `nachschnitt.py` | PDF des Lesesaals → Ausschnitt des aufgeschlagenen Buchs |
 | `scripts/read_claude.py` | Lesung; setzt nach Unterbruch fort |
-| `readings/<pfarrei>/` | Lesungen und Lage der Ausschnitte |
-| `strategie/plan.md` | Wochenablauf, Datenmodell, offene Fragen |
+| `scripts/pruef.py` | Lücken und Doppel in der Nummerierung |
+| `readings/<pfarrei>/` | Lesungen, Lage der Ausschnitte, `korrekturen.json` |
+| `scripts/normalize.py` | Mehrfachaufnahmen zusammenlegen, fehlende Jahre ableiten |
+| `scripts/build_data.py`, `link_vs.py`, `finish.py` | Personen, Familien, Orte, Gegenproben, Treffer in Vernetzte Schweiz → `site/data/` |
+| `scripts/alles.sh <vernetzte-schweiz>` | alles nacheinander, mit Tests |
+| `strategie/plan.md` | Wochenablauf, offene Fragen |
 
-Die Bilder liegen nicht im Repo.
+Zusammengeführt wird nie nach dem Namen allein; der Grund steht bei jeder Person. Seitenbilder und PDFs gehören nicht ins Repo.

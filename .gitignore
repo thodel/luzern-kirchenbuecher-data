@@ -3,3 +3,4 @@ site/img/
 __pycache__/
 .DS_Store
 ._*
+readings/.*.json

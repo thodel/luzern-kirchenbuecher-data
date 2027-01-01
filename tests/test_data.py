@@ -1,0 +1,55 @@
+import json,sys,unittest
+from datetime import date
+from pathlib import Path
+R=Path(__file__).resolve().parent.parent; sys.path.insert(0,str(R/'scripts'))
+from names import fsim,ssim
+D=lambda n:json.loads((R/'site/data'/f'{n}.json').read_text())
+class Data(unittest.TestCase):
+    @classmethod
+    def setUpClass(c): c.P={r[0]:r for r in D('persons')}; c.X=D('person'); c.E=D('entries'); c.G=D('pages')
+    def test_references(self):
+        for k,e in self.E.items():
+            self.assertIn(e[2],self.G)
+            for p,_ in e[13]: self.assertIn(p,self.P,k)
+            if e[14]: self.assertIn(e[14],self.E)
+        for i,x in self.X.items():
+            for _,b,ev in x['rel']: self.assertIn(b,self.P); self.assertTrue(all(v in self.E for v in ev))
+    def test_relations_are_mutual(self):
+        back={'vater':'kind','mutter':'kind','partner':'partner','pate':'patenkind','patin':'patenkind'}
+        for i,x in self.X.items():
+            for r,b,_ in x['rel']:
+                if r in back: self.assertTrue(any(q[0]==back[r] and q[1]==i for q in self.X[b]['rel']),(i,r,b))
+    def test_no_cycles_or_absurd_lives(self):
+        for i,x in self.X.items():
+            par={b for r,b,_ in x['rel'] if r in('vater','mutter')}; kid={b for r,b,_ in x['rel'] if r=='kind'}
+            self.assertFalse(par&kid,i); self.assertNotIn(i,par|kid)
+            self.assertLessEqual(sum(r=='vater' for r,*_ in x['rel']),1,i); self.assertLessEqual(sum(r=='mutter' for r,*_ in x['rel']),1,i)
+            p=self.P[i]
+            if p[5] and p[7]: self.assertLessEqual(p[5][:4],p[7][:4],i)
+            ya=[self.E[v[0]][6] for v in x['ev'] if v[1] in('vater','mutter') and self.E[v[0]][0]=='t' and self.E[v[0]][6]]; mo=any(v[1]=='mutter' for v in x['ev'])
+            if ya: self.assertLessEqual(max(ya)-min(ya),30 if mo else 50,i)      # first to last child
+            own=[self.E[v[0]][6] for v in x['ev'] if v[1] in('kind','braeutigam','braut','verstorben') and self.E[v[0]][6]]      # parents are still named when a child dies at ninety
+            if own: self.assertLess(max(own)-min(own),100,i)
+            if p[8] and p[9]: self.assertLess(p[9]-p[8],130,i)      # first and last mention, also as the parent of someone who died old
+    def test_merges_carry_a_reason(self):
+        for i,x in self.X.items():
+            if len({v[0] for v in x['ev']})>1: self.assertTrue(x.get('why'),i)
+    def test_no_transkribus_accounts(self):
+        for f in [*(R/'site/data').glob('*.json'),*(R/'readings').glob('*')]:
+            if f.is_file(): self.assertNotIn('@',f.read_text(),f.name)
+    def test_books_confirm_each_other(self):
+        q=json.loads((R/'site/data/quality.json').read_text())['q']; t=[x for x in q['trautag'] if x[1]]
+        self.assertGreater(sum(x[2]==0 for x in t)/len(t),.93); self.assertGreater(sum(bool(x[2]) for x in q['ehe'])/len(q['ehe']),.75)
+        two=[e for e in self.E.values() if e[1]==4 and e[0]=='t' and 1834<=e[6]<=1860]; self.assertGreater(sum(bool(e[16][10]) for e in two)/len(two),.8)
+    def test_protected_years(self):
+        self.assertLess(max(e[6] or 0 for e in self.E.values()),1926)      # 100 years
+    def test_no_page_images(self):
+        s=(R/'.gitignore').read_text(); self.assertIn('site/img/',s)
+    def test_one_birth_one_burial(self):
+        for i,x in self.X.items():
+            b={v[0] for v in x['ev'] if v[1]=='kind'}; d={v[0] for v in x['ev'] if v[1]=='verstorben'}
+            self.assertLessEqual(len({self.E[k][5] for k in b}),2,i); q=[date.fromisoformat(self.E[k][5]).toordinal() for k in d if len(self.E[k][5])==10 and '-00' not in self.E[k][5]]; self.assertTrue(not q or max(q)-min(q)<=3,i)      # the same baptism can be entered four times
+    def test_names(self):
+        self.assertTrue(fsim('Peterhans','Peter Johannes') and fsim('Simeon','Simon') and ssim('Birrer','Birer') and fsim('Casparus','Caspar') and fsim('Joannes','Johann'))
+        self.assertFalse(fsim('Hans','Peter') or ssim('Marti','Mori'))
+if __name__=='__main__': unittest.main()

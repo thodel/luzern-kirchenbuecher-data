@@ -1,0 +1,208 @@
+[
+ {
+  "p": "04-0090-6-1",
+  "e": "e5543c6f3c5",
+  "g": "wahrscheinlich",
+  "why": [
+   "Familiennamen beider Eheleute (Birrer–Hiltbrunner)",
+   "Vorname",
+   "Heimatort im Adressbuch «Luthern, Luzern»"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "04-0090-6",
+  "ym": 1840,
+  "h": false,
+  "r": [
+   [
+    1870,
+    "basel:1870-einwohner-022-E032",
+    "211 Birrer-Hiltbrunner, Balth., Landwirth, v. Luthern, Luzern, 41 Elsässerstraße."
+   ]
+  ]
+ },
+ {
+  "p": "04-0108-10-1",
+  "e": "e5543c6f3c5",
+  "g": "wahrscheinlich",
+  "why": [
+   "Familiennamen beider Eheleute (Birrer–Hiltbrunner)",
+   "Vorname",
+   "Heimatort im Adressbuch «Luthern, Luzern»"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "04-0108-10",
+  "ym": 1851,
+  "h": false,
+  "r": [
+   [
+    1870,
+    "basel:1870-einwohner-022-E032",
+    "211 Birrer-Hiltbrunner, Balth., Landwirth, v. Luthern, Luzern, 41 Elsässerstraße."
+   ]
+  ]
+ },
+ {
+  "p": "09-0042-3-4",
+  "e": "eccdb41949e",
+  "g": "wahrscheinlich",
+  "why": [
+   "Familiennamen beider Eheleute (Zeder–Malzacher)",
+   "Vorname",
+   "Heimatort im Adressbuch «Luthern, Luzern»"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "09-0042-3",
+  "ym": 1853,
+  "h": false,
+  "r": [
+   [
+    1862,
+    "basel:1862-einwohner-427-L111",
+    "Zeder-Malzacher, Jakob, Landwirth. Hammerstraße 60."
+   ],
+   [
+    1862,
+    "basel:1862-gebaeude-243-L004",
+    "Zeder-Malzacher, Jacob, Landwirth"
+   ],
+   [
+    1865,
+    "basel:1865-einwohner-409-E026",
+    "3 Zeder-Malzacher, Jak., Landwirth, v. Luthern, Luzern. 60 Hammerstraße."
+   ]
+  ]
+ },
+ {
+  "p": "09-0053-5-3",
+  "e": "e3c258eb4be",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Birrer–Walser)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "09-0053-5",
+  "ym": 1857,
+  "h": false,
+  "r": [
+   [
+    1880,
+    "basel:1880-einwohner-028-E016",
+    "Bierer-Walser Wwe. Maria, Part., 133 Hagenheimerstr."
+   ]
+  ]
+ },
+ {
+  "p": "09-0053-5-3",
+  "e": "ebb93cd4d4d",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Birrer–Walser)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "09-0053-5",
+  "ym": 1857,
+  "h": false,
+  "r": [
+   [
+    1883,
+    "basel:1883-einwohner-031-E033",
+    "— -Walser Maria, Part., 44 Müllerweg."
+   ],
+   [
+    1884,
+    "basel:1884-einwohner-033-E017",
+    "— Walser Maria, Part., 44 Müllerweg."
+   ],
+   [
+    1885,
+    "basel:1885-einwohner-032-E002",
+    "— -Walser Maria, Part., 44 Müllerw."
+   ],
+   [
+    1886,
+    "basel:1886-einwohner-033-E021",
+    "— -Walser Maria, Part., 44 Müllerweg."
+   ]
+  ]
+ },
+ {
+  "p": "11-0094-3-2",
+  "e": "eebd4f0810e",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Meyer–Felber)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "11-0094-3",
+  "ym": 1852,
+  "h": false,
+  "r": [
+   [
+    1877,
+    "basel:1877-einwohner-144-E024",
+    "-Felber Joh., Kaminfegermstr., 2 Leon hardsstapfelberg."
+   ]
+  ]
+ },
+ {
+  "p": "11-0094-3-2",
+  "e": "e80601c5b30",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Meyer–Felber)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "11-0094-3",
+  "ym": 1852,
+  "h": false,
+  "r": [
+   [
+    1880,
+    "basel:1880-berufe-305-E078",
+    "— Felber Joh., 28 Gerbergässl."
+   ],
+   [
+    1880,
+    "basel:1880-einwohner-166-E037",
+    "— Felber Joh., Kaminfegermeister, 28 Gerbergässl."
+   ]
+  ]
+ },
+ {
+  "p": "12-0083-1-2",
+  "e": "e89d1934031",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Erni–Marti)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Lausanne",
+  "q": "ab",
+  "ev": "12-0083-1",
+  "ym": 1871,
+  "h": false,
+  "r": [
+   [
+    1907,
+    "lausanne:1907-einwohner-114-057",
+    "Erni-Marti Joseph, g. de café, Bon Sol, Montbenon."
+   ]
+  ]
+ }
+]
