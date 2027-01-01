@@ -4,7 +4,7 @@ usage: iiif_holen.py <parish>                 manifests of the parish in config/
        iiif_holen.py <parish> --nur 484658    only this identifier (repeatable)
 Options: --ziel FOLDER (default ~/Downloads/luzern/<parish>), --pause SECONDS (default 1.5), --max N images per volume
 One request at a time. Finished images are skipped, so the script can be restarted. It stops when the server refuses (401, 403, 429)."""
-import argparse,json,re,sys,time,urllib.error,urllib.request
+import argparse,gzip,json,re,sys,time,urllib.error,urllib.request
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent; UA='iiif-holen/1.0 (research download, sequential)'
 class Refused(Exception): pass
@@ -16,7 +16,7 @@ def get(url,pause,tries=3):
             with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':UA}),timeout=120) as r:
                 b=r.read(); want=r.headers.get('Content-Length')
                 if want and int(want)!=len(b): raise OSError(f'incomplete: {len(b)} of {want} bytes')
-                return b
+                return gzip.decompress(b) if b[:2]==b'\x1f\x8b' else b      # the archive compresses manifests unasked
         except urllib.error.HTTPError as e:
             if e.code in(401,403,429): raise Refused(f'{e.code} {e.reason}: {url}')
             if e.code<500 or n==tries-1: raise
@@ -29,6 +29,9 @@ def text(v):
     if isinstance(v,dict): v=v.get('@value') or v.get('de') or next(iter(v.values()),'')
     if isinstance(v,list): return ' '.join(text(x) for x in v)
     return re.sub(r'<[^>]+>|\s+',' ',str(v or '')).strip()
+def manifest(raw,url):
+    try: return json.loads(raw)
+    except ValueError: sys.exit(f'no manifest (JSON) at {url}\nanswer starts with: {raw[:200]!r}')
 def image(body):
     """best address of an image resource: its image service in full size, else the resource itself"""
     if isinstance(body,list): body=body[0]
@@ -48,7 +51,7 @@ def main():
     if o.nur: U=[u for u in U if re.search(r'(\d+)\D*$',u)[1] in o.nur]
     Z=Path(o.ziel or Path.home()/'Downloads/luzern'/o.pfarrei).expanduser(); bad=0
     for u in U:
-        i=re.search(r'(\d+)\D*$',u)[1]; raw=get(u,o.pause); m=json.loads(raw); C=canvases(m); t=text(m.get('label'))
+        i=re.search(r'(\d+)\D*$',u)[1]; raw=get(u,o.pause); m=manifest(raw,u); C=canvases(m); t=text(m.get('label'))
         meta={text(x.get('label')):text(x.get('value')) for x in m.get('metadata') or []}; sig=re.search(r'FA ?\d+/\d+(?:\.\d+)?',' '.join([t,*meta.values()]))
         name=sig[0].replace(' ','').replace('/','_').replace('FA','FA') if sig else 'id_'+i; print(f'{i}  {sig[0] if sig else "?":<14} {len(C):>4} images  {t[:110]}',flush=True)
         if o.liste: continue
