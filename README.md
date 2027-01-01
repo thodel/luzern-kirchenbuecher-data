@@ -9,7 +9,8 @@ Seite: https://thodel.github.io/luzern-kirchenbuecher-data/ (ohne Seitenbilder: 
 |---|---|
 | `config/pfarreien.json` | Pfarreien und Bände: Signatur, Art, Jahre, Vorlage |
 | `prompts/` | Lesevorlagen: `tabelle.md` (gedruckte Formulare ab 1834), `alt.md` (1587–1860), `jahrzeit.md` |
-| `scripts/seiten.py`, `nachschnitt.py` | PDF des Lesesaals → Ausschnitt des aufgeschlagenen Buchs |
+| `scripts/iiif_holen.py <pfarrei>` | Bilder über die IIIF-Manifeste holen (`--liste` zeigt nur die Bände) |
+| `scripts/seiten.py`, `nachschnitt.py` | PDF oder Bildordner → Ausschnitt des aufgeschlagenen Buchs |
 | `scripts/read_claude.py` | Lesung; setzt nach Unterbruch fort |
 | `scripts/pruef.py` | Lücken und Doppel in der Nummerierung |
 | `readings/<pfarrei>/` | Lesungen, Lage der Ausschnitte, `korrekturen.json` |

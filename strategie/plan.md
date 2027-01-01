@@ -14,8 +14,10 @@
 - Die Filme sind Graustufenaufnahmen der Genealogical Society of Utah (1975) mit viel Rand: `seiten.py` schneidet das Buch aus.
 
 ## Woche für Woche
-1. PDFs der Pfarrei aus dem Digitalen Lesesaal laden und unter `~/Downloads/luzern/<pfarrei>/` ablegen. Das macht ein Mensch: Die
-   robots.txt von dls.staatsarchiv.lu.ch schliesst automatische Zugriffe aus.
+1. Bilder der Pfarrei holen, nach `~/Downloads/luzern/<pfarrei>/`: entweder PDFs aus dem Digitalen Lesesaal oder
+   `python3 scripts/iiif_holen.py <pfarrei>` mit den Manifesten in `config/pfarreien.json`. Tobias startet das Skript selbst; er hat am
+   1.1.2027 festgehalten, dass der Abruf über die Manifeste den Vorgaben des Archivs entspricht. Die robots.txt schliesst
+   selbsttätige Abrufe durch Claude aus. Das Skript fragt einzeln ab, mit Pause, und hält an, wenn der Server ablehnt.
 2. Deckblätter lesen, `config/pfarreien.json` ergänzen, Seiten schneiden, Übersicht ansehen.
 3. Zwei bis vier Probeseiten je Buch und Hand, Vorlage anpassen, Aufwand schätzen.
 4. Lesen, mit Halt bei 90 % des Wochenkontingents. Reihenfolge: Ehen, Taufen, Sterbefälle, Jahrzeiten.
