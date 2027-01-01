@@ -1,0 +1,8 @@
+{
+  "luthern": {
+    "name": "Luthern", "kanton": "LU", "bestand": "Staatsarchiv Luzern, FA 29/127", "status": "begonnen",
+    "baende": [
+      {"key": "FA29_127.3", "signatur": "FA 29/127.3", "titel": "Jahrzeitbuch (Nr. 33)", "art": "jahrzeit", "jahre": "1850–1867", "record": "https://dls.staatsarchiv.lu.ch/p/record/1231883", "prompt": "jahrzeit.md", "lesen": [5, 54]}
+    ]
+  }
+}

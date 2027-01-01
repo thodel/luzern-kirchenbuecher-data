@@ -1,0 +1,29 @@
+# Plan: Kirchenbücher Kanton Luzern
+
+## Grundsätze
+- Ein Repo und eine Seite für den ganzen Kanton, die Pfarrei ist ein Filter. Wer in Luthern getauft wird, heiratet oft in Willisau oder
+  Ufhusen; getrennte Seiten würden diese Personen zerschneiden.
+- Zusammengeführt wird nur mit Beleg, nie nach dem Namen allein, über Pfarreigrenzen hinweg nur mit genanntem Herkunftsort.
+- Ein Leben muss möglich bleiben (Regel `possible` aus Kallnach): Alter der Mutter, Zeitspanne der Geburten, keine doppelte Trauung.
+- Keine geprüfte Abschrift, also keine Fehlerquote. Geprüft wird, wo zwei Bücher dasselbe sagen.
+
+## Was in Luzern anders ist
+- Katholisch: lateinische Einträge, lateinische Vornamen (Joannes, Josephus, Anna Maria). Zum Vergleich braucht es eine Tabelle
+  lateinisch–deutsch; im Text bleibt die Form der Quelle.
+- Taufpaten sind meist zwei. Jahrzeit- und Bruderschaftsbücher kommen dazu. Firmbücher nur, wo vorhanden.
+- Die Filme sind Graustufenaufnahmen der Genealogical Society of Utah (1975) mit viel Rand: `seiten.py` schneidet das Buch aus.
+
+## Woche für Woche
+1. PDFs der Pfarrei aus dem Digitalen Lesesaal laden und unter `~/Downloads/luzern/<pfarrei>/` ablegen. Das macht ein Mensch: Die
+   robots.txt von dls.staatsarchiv.lu.ch schliesst automatische Zugriffe aus.
+2. Deckblätter lesen, `config/pfarreien.json` ergänzen, Seiten schneiden, Übersicht ansehen.
+3. Zwei bis vier Probeseiten je Buch und Hand, Vorlage anpassen, Aufwand schätzen.
+4. Lesen, mit Halt bei 90 % des Wochenkontingents. Reihenfolge: Ehen, Taufen, Sterbefälle, Jahrzeiten.
+5. Daten bauen, Tests, Ansicht prüfen, zur Freigabe vorlegen. Erst nach dem Ja veröffentlichen, ohne Seitenbilder.
+6. Verknüpfen mit Vernetzte Schweiz.
+
+## Offen
+- Veröffentlichung der Bilder und der Lesungen mit dem Staatsarchiv Luzern klären.
+- Reihenfolge der Pfarreien nach Luthern. Nahe liegen die Nachbarn, weil Ehen und Paten dorthin führen.
+- Umfang: Eine Pfarrei mit vollständigen Büchern braucht schätzungsweise so viel wie Kallnach (rund 1800 Halbseiten). Das ist ein
+  grosser Teil eines Wochenkontingents, grosse Pfarreien brauchen mehr als eine Woche.
