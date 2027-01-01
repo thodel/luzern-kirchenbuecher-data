@@ -22,8 +22,14 @@
 5. Daten bauen, Tests, Ansicht prüfen, zur Freigabe vorlegen. Erst nach dem Ja veröffentlichen, ohne Seitenbilder.
 6. Verknüpfen mit Vernetzte Schweiz.
 
+## Reihenfolge
+| Woche | Pfarrei | Stand |
+|---|---|---|
+| 1.1.2027 | Luthern | 1834–1875 gelesen, 1781–1860 läuft, 1587–1780 offen |
+| 4.1.2027 | Zell | geplant, sobald Luthern gelesen ist; 15 Bände, Manifeste in `config/pfarreien.json`. Signaturen, Titel und Umfang noch unbekannt, PDFs nötig |
+
 ## Offen
 - Veröffentlichung der Bilder und der Lesungen mit dem Staatsarchiv Luzern klären.
-- Reihenfolge der Pfarreien nach Luthern. Nahe liegen die Nachbarn, weil Ehen und Paten dorthin führen.
+- Reihenfolge der Pfarreien nach Zell. Nahe liegen die Nachbarn, weil Ehen und Paten dorthin führen.
 - Umfang: Eine Pfarrei mit vollständigen Büchern braucht schätzungsweise so viel wie Kallnach (rund 1800 Halbseiten). Das ist ein
   grosser Teil eines Wochenkontingents, grosse Pfarreien brauchen mehr als eine Woche.

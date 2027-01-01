@@ -191,5 +191,31 @@
     ]
    }
   ]
+ },
+ "zell": {
+  "name": "Zell",
+  "kanton": "LU",
+  "bestand": "Staatsarchiv Luzern",
+  "status": "geplant",
+  "woche": "2027-01-04",
+  "nach": "luthern",
+  "baende": [],
+  "manifeste": [
+   "https://dls.staatsarchiv.lu.ch/api/records/manifest/?identifier=484658",
+   "https://dls.staatsarchiv.lu.ch/api/records/manifest/?identifier=484711",
+   "https://dls.staatsarchiv.lu.ch/api/records/manifest/?identifier=484879",
+   "https://dls.staatsarchiv.lu.ch/api/records/manifest/?identifier=485298",
+   "https://dls.staatsarchiv.lu.ch/api/records/manifest/?identifier=485299",
+   "https://dls.staatsarchiv.lu.ch/api/records/manifest/?identifier=485330",
+   "https://dls.staatsarchiv.lu.ch/api/records/manifest/?identifier=485458",
+   "https://dls.staatsarchiv.lu.ch/api/records/manifest/?identifier=485578",
+   "https://dls.staatsarchiv.lu.ch/api/records/manifest/?identifier=485607",
+   "https://dls.staatsarchiv.lu.ch/api/records/manifest/?identifier=485643",
+   "https://dls.staatsarchiv.lu.ch/api/records/manifest/?identifier=485684",
+   "https://dls.staatsarchiv.lu.ch/api/records/manifest/?identifier=485714",
+   "https://dls.staatsarchiv.lu.ch/api/records/manifest/?identifier=485816",
+   "https://dls.staatsarchiv.lu.ch/api/records/manifest/?identifier=485914",
+   "https://dls.staatsarchiv.lu.ch/api/records/manifest/?identifier=486073"
+  ]
  }
 }
