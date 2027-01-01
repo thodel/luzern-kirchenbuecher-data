@@ -1,8 +1,186 @@
 {
-  "luthern": {
-    "name": "Luthern", "kanton": "LU", "bestand": "Staatsarchiv Luzern, FA 29/127", "status": "begonnen",
-    "baende": [
-      {"key": "FA29_127.3", "signatur": "FA 29/127.3", "titel": "Jahrzeitbuch (Nr. 33)", "art": "jahrzeit", "jahre": "1850–1867", "record": "https://dls.staatsarchiv.lu.ch/p/record/1231883", "prompt": "jahrzeit.md", "lesen": [5, 54]}
+ "luthern": {
+  "name": "Luthern",
+  "kanton": "LU",
+  "bestand": "Staatsarchiv Luzern, FA 29/124–127",
+  "status": "begonnen",
+  "baende": [
+   {
+    "key": "FA29_124.1",
+    "signatur": "FA 29/124.1",
+    "titel": "Tauf-, Firm-, Ehe- und Sterbebuch (Nr. 55)",
+    "art": "gemischt",
+    "jahre": "1587–1638",
+    "pdf_seiten": 149,
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231863"
+   },
+   {
+    "key": "FA29_124.2",
+    "signatur": "FA 29/124.2",
+    "titel": "Tauf-, Firm-, Ehe- und Sterbebuch (Nr. 56)",
+    "art": "gemischt",
+    "jahre": "1639–1702",
+    "pdf_seiten": 122,
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231864"
+   },
+   {
+    "key": "FA29_124.3",
+    "signatur": "FA 29/124.3",
+    "titel": "Tauf-, Firm-, Ehe- und Sterbebuch (Nr. 57)",
+    "art": "gemischt",
+    "jahre": "1701–1780",
+    "pdf_seiten": 202,
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231865"
+   },
+   {
+    "key": "FA29_124.4",
+    "signatur": "FA 29/124.4",
+    "titel": "Tauf-, Firm-, Ehe- und Sterbebuch (Nr. 58)",
+    "art": "gemischt",
+    "jahre": "1781–1860",
+    "pdf_seiten": 307,
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231866"
+   },
+   {
+    "key": "FA29_125.1",
+    "signatur": "FA 29/125.1",
+    "titel": "Register zum Taufbuch (Nr. 67)",
+    "art": "register",
+    "jahre": "1834–1863",
+    "pdf_seiten": 40,
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231867"
+   },
+   {
+    "key": "FA29_125.2",
+    "signatur": "FA 29/125.2",
+    "titel": "Taufbuch (Nr. 59)",
+    "art": "taufen",
+    "jahre": "1834–1863",
+    "pdf_seiten": 180,
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231868"
+   },
+   {
+    "key": "FA29_125.3",
+    "signatur": "FA 29/125.3",
+    "titel": "Taufbuch mit Register (Nr. 60)",
+    "art": "taufen",
+    "jahre": "1864–1875",
+    "pdf_seiten": 117,
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231869"
+   },
+   {
+    "key": "FA29_125.4",
+    "signatur": "FA 29/125.4",
+    "titel": "Register zum Ehebuch (Nr. 70)",
+    "art": "register",
+    "jahre": "1834–1933",
+    "pdf_seiten": 36,
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231870"
+   },
+   {
+    "key": "FA29_125.5",
+    "signatur": "FA 29/125.5",
+    "titel": "Ehebuch (Nr. 65)",
+    "art": "ehen",
+    "jahre": "1834–1875",
+    "pdf_seiten": 57,
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231871"
+   },
+   {
+    "key": "FA29_125.6",
+    "signatur": "FA 29/125.6",
+    "titel": "Register zum Sterbebuch (Nr. 69)",
+    "art": "register",
+    "jahre": "1834–1862",
+    "pdf_seiten": 38,
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231872"
+   },
+   {
+    "key": "FA29_125.7",
+    "signatur": "FA 29/125.7",
+    "titel": "Sterbebuch (Nr. 62)",
+    "art": "tote",
+    "jahre": "1834–1863",
+    "pdf_seiten": 150,
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231873"
+   },
+   {
+    "key": "FA29_126.1",
+    "signatur": "FA 29/126.1",
+    "titel": "Sterbebuch mit Register (Nr. 63)",
+    "art": "tote",
+    "jahre": "1864–1875",
+    "pdf_seiten": 106,
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231874"
+   },
+   {
+    "key": "FA29_126.5",
+    "signatur": "FA 29/126.5",
+    "titel": "Jahrzeitbuch (Nr. 53)",
+    "art": "jahrzeit",
+    "jahre": "1502",
+    "pdf_seiten": 53,
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231877"
+   },
+   {
+    "key": "FA29_126.6",
+    "signatur": "FA 29/126.6",
+    "titel": "Jahrzeitbuch (Nr. 48)",
+    "art": "jahrzeit",
+    "jahre": "17. Jh.",
+    "pdf_seiten": 86,
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231878"
+   },
+   {
+    "key": "FA29_126.7",
+    "signatur": "FA 29/126.7",
+    "titel": "Jahrzeitbuch (Nr. 49)",
+    "art": "jahrzeit",
+    "jahre": "4. Viertel 17. Jh.",
+    "pdf_seiten": 81,
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231879"
+   },
+   {
+    "key": "FA29_126.8",
+    "signatur": "FA 29/126.8",
+    "titel": "Jahrzeitbuch (Nr. 54)",
+    "art": "jahrzeit",
+    "jahre": "1830",
+    "pdf_seiten": 142,
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231880"
+   },
+   {
+    "key": "FA29_127.1",
+    "signatur": "FA 29/127.1",
+    "titel": "Jahrzeitbuch (Nr. 35)",
+    "art": "jahrzeit",
+    "jahre": "1835–1849",
+    "pdf_seiten": 51,
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231881"
+   },
+   {
+    "key": "FA29_127.2",
+    "signatur": "FA 29/127.2",
+    "titel": "Jahrzeitbuch (Nr. 50)",
+    "art": "jahrzeit",
+    "jahre": "1838–1872",
+    "pdf_seiten": 20,
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231882"
+   },
+   {
+    "key": "FA29_127.3",
+    "signatur": "FA 29/127.3",
+    "titel": "Jahrzeitbuch (Nr. 33)",
+    "art": "jahrzeit",
+    "jahre": "1850–1867",
+    "pdf_seiten": 56,
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231883",
+    "prompt": "jahrzeit.md",
+    "lesen": [
+     5,
+     54
     ]
-  }
+   }
+  ]
+ }
 }
