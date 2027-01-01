@@ -26,10 +26,10 @@
 | Woche | Pfarrei | Stand |
 |---|---|---|
 | 1.1.2027 | Luthern | 1834–1875 gelesen, 1781–1860 läuft, 1587–1780 offen |
-| 4.1.2027 | Zell | geplant, sobald Luthern gelesen ist; 15 Bände, Manifeste in `config/pfarreien.json`. Signaturen, Titel und Umfang noch unbekannt, PDFs nötig |
+| 4.1.2027 | Zell | geplant, sobald Luthern gelesen ist; FA 29/273–275, Kern 273.1–275.6 (1611–1875), siehe `config/pfarreien.json`; PDFs nötig |
 
 ## Offen
 - Veröffentlichung der Bilder und der Lesungen mit dem Staatsarchiv Luzern klären.
-- Reihenfolge der Pfarreien nach Zell. Nahe liegen die Nachbarn, weil Ehen und Paten dorthin führen.
+- Reihenfolge nach Zell: Liste aller Pfarreien in `config/alle_pfarreien.json`. Junge Pfarreien mit ihrer Mutterpfarrei planen (Hinweise dort). Nahe liegen die Nachbarn, weil Ehen und Paten dorthin führen.
 - Umfang: Eine Pfarrei mit vollständigen Büchern braucht schätzungsweise so viel wie Kallnach (rund 1800 Halbseiten). Das ist ein
   grosser Teil eines Wochenkontingents, grosse Pfarreien brauchen mehr als eine Woche.

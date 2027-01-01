@@ -195,11 +195,142 @@
  "zell": {
   "name": "Zell",
   "kanton": "LU",
-  "bestand": "Staatsarchiv Luzern",
+  "bestand": "Staatsarchiv Luzern, FA 29/273–275",
   "status": "geplant",
   "woche": "2027-01-04",
   "nach": "luthern",
-  "baende": [],
+  "baende": [
+   {
+    "key": "FA29_273.1",
+    "signatur": "FA 29/273.1",
+    "titel": "Taufbuch und Sterbebuch, Rosenkranz- und St.-Jost-Bruderschaft",
+    "art": "gemischt",
+    "jahre": "1611–1678",
+    "prompt": "alt.md"
+   },
+   {
+    "key": "FA29_273.2",
+    "signatur": "FA 29/273.2",
+    "titel": "Tauf-, Firm-, Ehe- und Sterbebuch",
+    "art": "gemischt",
+    "jahre": "1640–1810",
+    "prompt": "alt.md"
+   },
+   {
+    "key": "FA29_274.1",
+    "signatur": "FA 29/274.1",
+    "titel": "Tauf-, Firm-, Ehe- und Sterbebuch",
+    "art": "gemischt",
+    "jahre": "1749–1807",
+    "prompt": "alt.md"
+   },
+   {
+    "key": "FA29_274.2",
+    "signatur": "FA 29/274.2",
+    "titel": "Tauf-, Firm-, Ehe- und Sterbebuch",
+    "art": "gemischt",
+    "jahre": "1808–1923",
+    "prompt": "alt.md"
+   },
+   {
+    "key": "FA29_274.3",
+    "signatur": "FA 29/274.3",
+    "titel": "Register zum Taufbuch",
+    "art": "register",
+    "jahre": "1834–1857"
+   },
+   {
+    "key": "FA29_274.4",
+    "signatur": "FA 29/274.4",
+    "titel": "Taufbuch",
+    "art": "taufen",
+    "jahre": "1834–1857",
+    "prompt": "tabelle.md"
+   },
+   {
+    "key": "FA29_274.5",
+    "signatur": "FA 29/274.5",
+    "titel": "Taufbuch mit Register",
+    "art": "taufen",
+    "jahre": "1858–1875",
+    "prompt": "tabelle.md"
+   },
+   {
+    "key": "FA29_275.1",
+    "signatur": "FA 29/275.1",
+    "titel": "Register zum Ehebuch",
+    "art": "register",
+    "jahre": "1834–1868"
+   },
+   {
+    "key": "FA29_275.2",
+    "signatur": "FA 29/275.2",
+    "titel": "Ehebuch",
+    "art": "ehen",
+    "jahre": "1834–1868",
+    "prompt": "tabelle.md"
+   },
+   {
+    "key": "FA29_275.3",
+    "signatur": "FA 29/275.3",
+    "titel": "Ehebuch mit Register",
+    "art": "ehen",
+    "jahre": "1869–1875",
+    "prompt": "tabelle.md"
+   },
+   {
+    "key": "FA29_275.4",
+    "signatur": "FA 29/275.4",
+    "titel": "Register zum Sterbebuch",
+    "art": "register",
+    "jahre": "1834–1857"
+   },
+   {
+    "key": "FA29_275.5",
+    "signatur": "FA 29/275.5",
+    "titel": "Sterbebuch",
+    "art": "tote",
+    "jahre": "1834–1857",
+    "prompt": "tabelle.md"
+   },
+   {
+    "key": "FA29_275.6",
+    "signatur": "FA 29/275.6",
+    "titel": "Sterbebuch mit Register",
+    "art": "tote",
+    "jahre": "1858–1875",
+    "prompt": "tabelle.md"
+   },
+   {
+    "key": "FA29_275.7",
+    "signatur": "FA 29/275.7",
+    "titel": "Jahrzeitbuch",
+    "art": "jahrzeit",
+    "jahre": "1605",
+    "prompt": "jahrzeit.md"
+   },
+   {
+    "key": "FA29_275.8",
+    "signatur": "FA 29/275.8",
+    "titel": "Maria-Magdalena-Bruderschaft, Mitglieder",
+    "art": "bruderschaft",
+    "jahre": "1602 ff."
+   },
+   {
+    "key": "FA29_275.9",
+    "signatur": "FA 29/275.9",
+    "titel": "Rosenkranz-Bruderschaft, Mitglieder",
+    "art": "bruderschaft",
+    "jahre": "1860–1957"
+   },
+   {
+    "key": "FA29_275.10",
+    "signatur": "FA 29/275.10",
+    "titel": "Seelenzahl der Pfarrei 1870, Kirchenrechnungen 1784–1816",
+    "art": "anderes",
+    "jahre": "1784–1870"
+   }
+  ],
   "manifeste": [
    "https://dls.staatsarchiv.lu.ch/api/records/manifest/?identifier=484658",
    "https://dls.staatsarchiv.lu.ch/api/records/manifest/?identifier=484711",
@@ -216,6 +347,12 @@
    "https://dls.staatsarchiv.lu.ch/api/records/manifest/?identifier=485816",
    "https://dls.staatsarchiv.lu.ch/api/records/manifest/?identifier=485914",
    "https://dls.staatsarchiv.lu.ch/api/records/manifest/?identifier=486073"
+  ],
+  "hinweise": [
+   "15 Manifeste, 17 Bände im Archivplan: vermutlich 273.1–275.8 in dieser Reihenfolge, an den Deckblättern prüfen",
+   "275.9 reicht bis 1957: nach 1926 Schutzfrist 100 Jahre, nicht lesen",
+   "Nicht verfilmt: Firmungen 1635–1669, Todesfälle 1656–1669",
+   "Überörtliche Bruderschaften mit Mitgliedern aus Zell und Luthern: FA 29/266.3, 266.5, 266.6, 217.7 (nicht 217.7 für Luthern)"
   ]
  }
 }
