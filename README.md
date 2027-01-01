@@ -16,7 +16,8 @@ Seite: https://thodel.github.io/luzern-kirchenbuecher-data/ (ohne Seitenbilder: 
 | `readings/<pfarrei>/` | Lesungen, Lage der Ausschnitte, `korrekturen.json` |
 | `scripts/normalize.py` | Mehrfachaufnahmen zusammenlegen, fehlende Jahre ableiten |
 | `scripts/build_data.py`, `link_vs.py`, `finish.py` | Personen, Familien, Orte, Gegenproben, Treffer in Vernetzte Schweiz → `site/data/` |
-| `scripts/alles.sh <vernetzte-schweiz>` | alles nacheinander, mit Tests |
+| `scripts/link_gericht.py` | Berner Gerichtseinträge, die Luthern nennen (Orte, keine Personen) → `gericht.json` |
+| `scripts/alles.sh <vernetzte-schweiz> <vernetzte-vormoderne>` | alles nacheinander, mit Tests |
 | `strategie/plan.md` | Wochenablauf, offene Fragen |
 
 Zusammengeführt wird nie nach dem Namen allein; der Grund steht bei jeder Person. Seitenbilder und PDFs gehören nicht ins Repo.
