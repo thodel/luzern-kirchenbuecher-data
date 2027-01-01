@@ -11,9 +11,12 @@ def one(k):
         im=Image.open(f'half/{k}.jpg').convert('L'); W,H=im.size; n=['seite.jpg']
         o=im.copy(); o.thumbnail((1400,1500)); o.save(d+'/seite.jpg',quality=85)
         r=max(2,round(H/W*float(__import__('os').environ.get('TEILE','1.55')))); s=min(2.2,float(__import__('os').environ.get('BREIT','1650'))/W)
+        C=int(__import__('os').environ.get('SPALTEN','1')); s=min(2.2,float(__import__('os').environ.get('BREIT','1650'))/(W/C*(1.04 if C>1 else 1)))
         for i in range(r):
-            a,b=max(0,int(H*i/r-H*.025)),min(H,int(H*(i+1)/r+H*.025)); t=im.crop((0,a,W,b)); t=t.resize((int(t.width*s),int(t.height*s)),Image.LANCZOS); f=f'teil{i+1}.jpg'; t.save(d+'/'+f,quality=85); n.append(f)
-        msg=f"Im Arbeitsordner: seite.jpg ist die ganze Seite (darauf bezieht sich \"box\"); {', '.join(n[1:])} sind vergrösserte Ausschnitte derselben Seite von oben nach unten, sie überlappen um etwa eine Zeile. Öffne alle zusammen mit Read in einem Zug, lies in den Vergrösserungen und antworte direkt mit den JSON Lines."
+            for c in range(C):
+                a,b=max(0,int(H*i/r-H*.025)),min(H,int(H*(i+1)/r+H*.025)); x,y=max(0,int(W*c/C-W*.02*(C>1))),min(W,int(W*(c+1)/C+W*.02*(C>1)))
+                t=im.crop((x,a,y,b)); t=t.resize((int(t.width*s),int(t.height*s)),Image.LANCZOS); f=f'teil{i+1}{"lr"[c] if C==2 else ""}.jpg'; t.save(d+'/'+f,quality=85); n.append(f)
+        msg=f"Im Arbeitsordner: seite.jpg ist die ganze Seite (darauf bezieht sich \"box\"); {', '.join(n[1:])} sind vergrösserte Ausschnitte derselben Seite von oben nach unten, sie überlappen um etwa eine Zeile{' (l = linke, r = rechte Hälfte)' if C==2 else ''}. Öffne alle zusammen mit Read in einem Zug, lies in den Vergrösserungen und antworte direkt mit den JSON Lines."
         t=time.time()
         try:
             p=subprocess.run(['claude','-p','--model',M,'--effort',__import__('os').environ.get('EFF','low'),'--tools','Read','--allowedTools','Read','--strict-mcp-config','--disable-slash-commands','--setting-sources','','--no-session-persistence','--system-prompt',P,'--output-format','json'],input=msg,capture_output=True,text=True,cwd=d,timeout=900)

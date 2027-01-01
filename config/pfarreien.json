@@ -12,7 +12,8 @@
     "art": "gemischt",
     "jahre": "1587–1638",
     "pdf_seiten": 149,
-    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231863"
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231863",
+    "prompt": "alt.md"
    },
    {
     "key": "FA29_124.2",
@@ -21,7 +22,8 @@
     "art": "gemischt",
     "jahre": "1639–1702",
     "pdf_seiten": 122,
-    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231864"
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231864",
+    "prompt": "alt.md"
    },
    {
     "key": "FA29_124.3",
@@ -30,7 +32,8 @@
     "art": "gemischt",
     "jahre": "1701–1780",
     "pdf_seiten": 202,
-    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231865"
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231865",
+    "prompt": "alt.md"
    },
    {
     "key": "FA29_124.4",
@@ -39,7 +42,8 @@
     "art": "gemischt",
     "jahre": "1781–1860",
     "pdf_seiten": 307,
-    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231866"
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231866",
+    "prompt": "alt.md"
    },
    {
     "key": "FA29_125.1",
@@ -57,7 +61,8 @@
     "art": "taufen",
     "jahre": "1834–1863",
     "pdf_seiten": 180,
-    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231868"
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231868",
+    "prompt": "tabelle.md"
    },
    {
     "key": "FA29_125.3",
@@ -66,7 +71,8 @@
     "art": "taufen",
     "jahre": "1864–1875",
     "pdf_seiten": 117,
-    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231869"
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231869",
+    "prompt": "tabelle.md"
    },
    {
     "key": "FA29_125.4",
@@ -84,7 +90,8 @@
     "art": "ehen",
     "jahre": "1834–1875",
     "pdf_seiten": 57,
-    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231871"
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231871",
+    "prompt": "tabelle.md"
    },
    {
     "key": "FA29_125.6",
@@ -102,7 +109,8 @@
     "art": "tote",
     "jahre": "1834–1863",
     "pdf_seiten": 150,
-    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231873"
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231873",
+    "prompt": "tabelle.md"
    },
    {
     "key": "FA29_126.1",
@@ -111,7 +119,8 @@
     "art": "tote",
     "jahre": "1864–1875",
     "pdf_seiten": 106,
-    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231874"
+    "record": "https://dls.staatsarchiv.lu.ch/p/record/1231874",
+    "prompt": "tabelle.md"
    },
    {
     "key": "FA29_126.5",
