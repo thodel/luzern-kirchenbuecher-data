@@ -1,6 +1,6 @@
 # Test: gemini-4-argon an Taufbüchern (2. Januar 2027)
 
-20 Aufnahmen (11 Zell, 4 Luthern, 5 Seiten Kallnach), eine Zeile je Taufe (`prompts/kurz.md`), 30 Lesungen, 0.88 $ nach den Preisen von Drittseiten (4 $/20 $ je Million Tokens).
+20 Aufnahmen (11 Zell, 4 Luthern, 5 Seiten Kallnach), eine Zeile je Taufe (`prompts/kurz.md`), 25 Lesungen (fünf Aufnahmen in zwei Auflösungen), 0.88 $ nach den Preisen von Drittseiten (4 $/20 $ je Million Tokens).
 Es gibt keine geprüfte Abschrift. Die Zahlen sind Übereinstimmungen; «am Bild» ist das Urteil von Claude an verkleinerten Aufnahmen, keine Korrektur durch eine Fachperson.
 
 | Vergleich der Nachnamen | ähnlich |
