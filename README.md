@@ -1,7 +1,7 @@
 # Kirchenbücher Kanton Luzern: Personen
 
 Tauf-, Firm-, Ehe-, Sterbe- und Jahrzeitbücher der Luzerner Pfarreien bis 1875 (Jahrzeiten bis 1926), maschinell gelesen (Claude Opus 5.6; sechs Jahrzeitbücher Gemini 4 Argon), von niemandem geprüft,
-nach Personen erschlossen. Eine Pfarrei nach der andern, Beginn mit **Luthern** (Staatsarchiv Luzern, FA 29/124–127).
+nach Personen erschlossen. Eine Pfarrei nach der andern, Beginn mit **Luthern** (Staatsarchiv Luzern, FA 29/124–127). Als nächste ist **Zell** in Vorbereitung (FA 29/273–275, 1605–1875), noch nicht gelesen.
 
 Seite: https://thodel.github.io/luzern-kirchenbuecher-data/ (ohne Seitenbilder: Rechte nicht geklärt).
 
