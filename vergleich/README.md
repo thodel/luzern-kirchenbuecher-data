@@ -18,3 +18,9 @@ Kallnach 1665 und 1765: 10 abweichende Nachnamen liessen sich am Bild entscheide
 Die Zahl der Einträge stimmte auf allen Seiten, für die es eine Claude-Lesung gibt. Auf 273.1 S. 8 steht für April 1623 zweimal der 1. statt des 10.
 
 `AUFLOESUNG=ultra_high scripts/lies_gemini.py …` liest besser als die normale Auflösung (rund 1,3 Rappen mehr je Aufnahme). Auswertung: `scripts/vergleich_leser.py <kallnach-repo> -v`.
+
+## Nachtest mit Namenliste (Taufbuch Zell 274.4)
+
+Liste der häufigsten Familiennamen von Luthern im Prompt (`prompts/namen_zell.txt`), zwei Aufnahmen (S. 9 und 10), höchste Auflösung. Am Bild geprüft: ohne Liste rund 9 falsche Nachnamen, mit Liste rund 10.
+Die Liste behebt regelmässige Fehler (Gettnau, Kneubühler, Steiner), zieht aber unklare Namen auf Namen der Liste: richtig gelesenes Koller wird zweimal Heller, Gasser wird Birrer, Künzli wird Stöckli. Solche Fehler fallen nicht auf. **Darum: argon ohne Namenliste verwenden.**
+Vier Lesungen mit `res` = `ungueltig_vornamenliste` sind ungültig (die Liste enthielt versehentlich Vornamen). S. 25 und 26 wurden mit Liste nicht gelesen (Kostengrenze). Kosten des Nachtests: 0.34 $, davon 0.15 $ für die ungültigen Lesungen.
