@@ -20,7 +20,7 @@ for n,k in G['gemeinden']:
     z=re.sub(r'\s*\(\w\w\)$| bei .*','',n); (LU if k=='LU' else CH).setdefault(key(n),z)
 EXTRA=G['pfarreien']; DORF={key(n) for n in G['dorf']['luthern']}; REG={key(n) for n in G['regionen']}; TOWNS={*G['staedte'],*(re.sub(r'\s*\(\w\w\)$| bei .*','',r['gemeinde']) for r in csv.DictReader((ROOT/'config/ref/flurnamen.csv').open()))}; ALIAS=G['schreibungen']
 for n in EXTRA: LU.setdefault(key(n),n)
-AT=collections.defaultdict(set); NEAR=collections.defaultdict(float)
+RF=G['regionsformen']; AT=collections.defaultdict(set); NEAR=collections.defaultdict(float)
 R=list(csv.DictReader((ROOT/'config/ref/flurnamen.csv').open())); H=[(int(r['x']),int(r['y'])) for r in R if r['gemeinde']==HOME]; cx,cy=[sum(v)/len(H) for v in zip(*H)]
 for r in R:
     if ((int(r['x'])-cx)**2+(int(r['y'])-cy)**2)**.5<12000:
@@ -41,6 +41,11 @@ def gemeinde(x):
     col=C[x['k']][0]; n=sum(col.values()); von=col.get('heimat',0)/n; names=[x['n']]
     k=x['k'].replace('-','')
     if k in ALIAS: return ALIAS[k]
+    if k in RF: return None
+    y=key(re.sub(r'^((alias )?ex|civis|patritius) | oriund\w+$','',x['n'],flags=re.I))                                  # «Ex Romos oriundus», «Civis Lucernensis», «Hergiswilani»
+    if y!=k and '(' not in x['n'] and (y in ALIAS or y in LU): return {**LU,**ALIAS}[y]
+    m=re.fullmatch(r'(.{3,}?)i?(an(us|a|i|o|ae|am|um|is)|ens(is|i|em|e|es|ium))',y)
+    if m and m[1] in G['lateinstaemme']: return G['lateinstaemme'][m[1]]
     m=re.match(r'(.{3,}?)[ ,]*\(?\b(?:K[at]?n?t?|C[at]?n?t?|[CK]anton(?:is|[es])?|Bez|District)\b\.? ',x['n']+' ',re.I)                 # «Schwanden Kt. Glarus»
     if m and key(m[1]) in {**CH,**LU,**ALIAS}: return {**LU,**CH,**ALIAS}[key(m[1])]
     if k in LU: return LU[k] if von>=.2 or not forms(x['n'])&set(HOMEF) else None
@@ -58,12 +63,20 @@ if __name__=='__main__':
         if not v: continue
         if v not in M: M[v]={**x,'n':v,'typ':'g','a':[],'p':set(x['p']),'f':list(x['f'])}; out.append(M[v])
         else: M[v]['a'].append(x['k']); M[v]['p']|=set(x['p']); M[v]['f']+=[f for f in x['f'] if f not in M[v]['f']]
+    RM={}
+    for x in L:                                            # cantons and countries under one name
+        v=None if g[x['k']] else RF.get(x['k'].replace('-',''))
+        if not v: continue
+        g[x['k']]='='+v
+        if v not in RM: RM[v]={**x,'n':v,'typ':'r','a':[],'p':set(x['p']),'f':list(x['f'])}; out.append(RM[v])
+        else: RM[v]['a'].append(x['k']); RM[v]['p']|=set(x['p']); RM[v]['f']+=[f for f in x['f'] if f not in RM[v]['f']]
+    for x in RM.values(): x['p']=sorted(x['p'])
     test=collections.Counter(); st=collections.Counter()
     for x in L:
         if g[x['k']]: continue
         t=collections.Counter()
         for k,n in C[x['k']][1].items():
-            if g.get(k): t[g[k]]+=n
+            if g.get(k) and g[k][0]!='=': t[g[k]]+=n
         F=forms(x['n']); at=set().union(*(AT.get(f,set()) for f in F)); n=sum(C[x['k']][0].values()); home=HOME in at
         if not home:
             s=max(F,key=len,default=""); home=len(s)>=5 and any(f.startswith(s) for f in HOMEF) or len(s)>=7 and any(abs(len(f)-len(s))<=1 and lev(f,s)<=1 for f in HOMEF)
@@ -90,5 +103,6 @@ if __name__=='__main__':
     for x in M.values():
         x['p']=sorted(x['p']); x['f']=x['f'][:10]; c=KT.get(key(x['n']),())
         if len(c)==1 and c!={'LU'}: x['kt']=next(iter(c))                                                    # canton, where the name is unambiguous
+        elif len(c)>1 and 'LU' in c and x['n'] in NEARBY and ' ' not in x['n'] and len(x['p'])>=10: x['kt']='LU'
     out.sort(key=lambda x:-len(x['p'])); (ROOT/'site/data/places.json').write_text(json.dumps(out,ensure_ascii=False,separators=(',',':')))
     print(len(M),'Gemeinden;',dict(st)); print({' / '.join(k):n for k,n in test.most_common(14)})

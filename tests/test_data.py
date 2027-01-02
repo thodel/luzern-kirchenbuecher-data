@@ -68,6 +68,9 @@ class Data(unittest.TestCase):
         self.assertEqual(len(ks),len(set(ks)))
         for n in('Luthern','Hergiswil','Zell','Willisau Land','Fischbach'): self.assertIn(n,N); self.assertNotIn(n,F)
         for n in('Hirsenegg','Ellbach','Moos','Guggi','Heimberg'): self.assertEqual(F[n]['gem'],'Luthern',n)
+        K={k:x for x in L for k in(x['k'],*x.get('a',[]))}
+        for k,n in {'hergiswilani':'Hergiswil','hergiswilanus':'Hergiswil','cantonebasiliensi':'Kanton Basel','zelensis':'Zell'}.items(): self.assertEqual(K[k]['n'],n)
+        self.assertEqual(N['Hergiswil']['kt'],'LU')
         self.assertEqual(N['Stans']['kt'],'NW'); self.assertFalse([x['n'] for x in L if x['n'].startswith('Stanz')])
         for x in L:
             self.assertTrue(all(p in self.P for p in x['p']))

@@ -12652,7 +12652,13 @@
 "ausersihl": "Aussersihl",
 "hotingen": "Hottingen",
 "kldietwil": "Dietwil",
-"langnauamtsignau": "Langnau im Emmental"
+"langnauamtsignau": "Langnau im Emmental",
+"surbano": "St. Urban",
+"surbani": "St. Urban",
+"aeschlismat": "Escholzmatt",
+"ebersekenparochiaaltishofen": "Ebersecken",
+"wauwelex": "Wauwil",
+"romos": "Romoos"
 },
 "staedte": [
 "Basel",
@@ -12759,5 +12765,52 @@
 "Gerlafingen",
 "SO"
 ]
-]
+],
+"lateinstaemme": {
+"solodor": "Solothurn",
+"basil": "Basel",
+"lucern": "Luzern",
+"wilisov": "Willisau",
+"mentznov": "Menznau",
+"menznov": "Menznau",
+"ufhus": "Ufhusen",
+"wolhus": "Wolhusen",
+"zel": "Zell",
+"etiswil": "Ettiswil",
+"hergiswil": "Hergiswil",
+"magnodietwil": "Grossdietwil",
+"luter": "Luthern",
+"lutern": "Luthern",
+"turic": "Zürich",
+"bern": "Bern"
+},
+"regionsformen": {
+"cantonebasiliensi": "Kanton Basel",
+"cantonesuitensi": "Kanton Schwyz",
+"cantonesuiz": "Kanton Schwyz",
+"cantoneschweiz": "Kanton Schwyz",
+"cantonesoloturn": "Kanton Solothurn",
+"cantonesolodorensi": "Kanton Solothurn",
+"cantonetugiensi": "Kanton Zug",
+"cbern": "Kanton Bern",
+"cantonsbern": "Kanton Bern",
+"cantdberne": "Kanton Bern",
+"cunterwald": "Kanton Unterwalden",
+"cantunterwalden": "Kanton Unterwalden",
+"baseland": "Kanton Basel-Landschaft",
+"argau": "Kanton Aargau",
+"turgau": "Kanton Thurgau",
+"friburgensis": "Freiburg (Stadt oder Kanton)",
+"bernensis": "Bern (Stadt oder Kanton)",
+"solodorensis": "Solothurn (Stadt oder Kanton)",
+"solodorana": "Solothurn (Stadt oder Kanton)",
+"solodoranus": "Solothurn (Stadt oder Kanton)",
+"lucernensis": "Luzern (Stadt oder Kanton)",
+"elsas": "Elsass",
+"alsatia": "Elsass",
+"america": "Amerika",
+"amerika": "Amerika",
+"suevia": "Schwaben",
+"brisgoia": "Breisgau"
+}
 }
