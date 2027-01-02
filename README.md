@@ -1,6 +1,6 @@
 # Kirchenbücher Kanton Luzern: Personen
 
-Tauf-, Firm-, Ehe-, Sterbe- und Jahrzeitbücher der Luzerner Pfarreien bis 1875, maschinell gelesen (Claude Opus 5.6), von niemandem geprüft,
+Tauf-, Firm-, Ehe-, Sterbe- und Jahrzeitbücher der Luzerner Pfarreien bis 1875 (Jahrzeiten bis 1926), maschinell gelesen (Claude Opus 5.6; sechs Jahrzeitbücher Gemini 4 Argon), von niemandem geprüft,
 nach Personen erschlossen. Eine Pfarrei nach der andern, Beginn mit **Luthern** (Staatsarchiv Luzern, FA 29/124–127).
 
 Seite: https://thodel.github.io/luzern-kirchenbuecher-data/ (ohne Seitenbilder: Rechte nicht geklärt).
@@ -8,10 +8,11 @@ Seite: https://thodel.github.io/luzern-kirchenbuecher-data/ (ohne Seitenbilder: 
 | Ort | Inhalt |
 |---|---|
 | `config/pfarreien.json` | Pfarreien und Bände: Signatur, Art, Jahre, Vorlage |
-| `prompts/` | Lesevorlagen: `tabelle.md` (gedruckte Formulare ab 1834), `alt.md` (1587–1860), `jahrzeit.md` |
+| `prompts/` | Lesevorlagen: `tabelle.md` (gedruckte Formulare ab 1834), `alt.md` (1587–1860), `jahrzeit.md`, `argon_jahrzeit.md` und `argon_register.md` (Gemini) |
 | `scripts/iiif_holen.py <pfarrei>` | Bilder über die IIIF-Manifeste holen (`--liste` zeigt nur die Bände) |
 | `scripts/seiten.py`, `nachschnitt.py` | PDF oder Bildordner → Ausschnitt des aufgeschlagenen Buchs |
 | `scripts/read_claude.py` | Lesung; setzt nach Unterbruch fort |
+| `scripts/lies_gemini.py`, `pruef_argon.py` | Lesung mit Gemini und ihre Kontrolle; Jahrzeiten nach 1926 bleiben ausserhalb des Repos |
 | `scripts/pruef.py` | Lücken und Doppel in der Nummerierung |
 | `readings/<pfarrei>/` | Lesungen, Lage der Ausschnitte, `korrekturen.json` |
 | `scripts/normalize.py` | Mehrfachaufnahmen zusammenlegen, fehlende Jahre ableiten |

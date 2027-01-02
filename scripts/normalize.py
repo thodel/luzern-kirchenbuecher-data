@@ -6,9 +6,13 @@ CFG=json.load((ROOT/'config/pfarreien.json').open()); P='luthern'; R=ROOT/'readi
 BOOKS=CFG[P]['baende']; VOL={b['key']:i+1 for i,b in enumerate(BOOKS)}
 KEY=lambda k:f"L_Luthern__{VOL[k[:-5]]:02d}_p0{k[-3:]}_b"
 raw={}
-for f in sorted(R.glob('*.jsonl')):
+OPEN={b['key'] for b in BOOKS if b.get('lesung')=='offen'}      # volumes still being read stay out
+for f in [*sorted(R.glob('*.jsonl')),*sorted((R/'argon').glob('jahrzeit*.jsonl'))]:
     for l in f.open():
-        d=json.loads(l); raw[d['k']]=rows(d['raw'])
+        d=json.loads(l)
+        if d['k'][:-5] not in OPEN: raw[d['k']]=rows(d['raw'])
+LAST=1926                                                  # 100 years of protection
+years_in=lambda s:[int(v) for v in re.findall(r'(?<!\d)(1[4-9]\d\d)(?!\d)',str(s or ''))]
 FIX=json.load((R/'korrekturen.json').open())
 def good(k):
     L=[e for e in raw[k] if e.get('typ') in('taufe','ehe','tod','firmung')]
@@ -98,6 +102,7 @@ for v,b in {b['key']:b for b in BOOKS}.items():
 # ---------- output ----------
 out={}; halves={}; n=collections.Counter()
 SP={'kehrigäng':''}
+clean_tag=lambda s:re.sub(r'\s+',' ',str(s or '')).strip(' .,')
 for k in K:
     if k in drop: n['Mehrfachaufnahmen']+=1; continue
     v=k[:-5]; b=BOOKS[VOL[v]-1]; s=next((e for e in raw[k] if e.get('typ')=='seite'),{}); o=[]; L=raw[k]
@@ -120,7 +125,14 @@ for k in K:
         if t=='jahrzeit':
             x['bemerkung']='; '.join(q for q in(e.get('messen'),e.get('betrag') and 'Betrag '+str(e['betrag'])) if q)
             for p in ps: p['rolle']='stifter'
-            x['datum']=b['jahre']; x['iso']=''
+            for p in ps:
+                if p.get('ort') and not p.get('wohnort'): p['wohnort']=p['ort']
+            if e.get('spaeter'): x['bemerkung']='; '.join(q for q in(x['bemerkung'],'von jüngerer Hand') if q)
+            own=years_in(e.get('nr'))+years_in(e.get('tag')); txt=years_in(e.get('text')); y=(own or txt or [0])[0]
+            if max([0,*own,*txt,*years_in(e.get('betrag'))])>LAST: n['Jahrzeit nach 1926, weggelassen']+=1; continue
+            if v=='FA29_126.8' and not y and e.get('spaeter'): n['undatierter Nachtrag, weggelassen']+=1; continue
+            x['datum']=clean_tag(e.get('tag')); x['iso']=f'{y}-00-00' if y else ''; x['_q']='genannt' if y else ''
+            if years_in(x.get('nr')): x.pop('nr')                 # the number in the margin is the year
         if re.match(r'\d{4}-02-29',x.get('iso') or '') and not date(x['iso']): x['iso']=x['iso'][:8]+'00'; x['_q']='pruefen'; stat['29. Februar in keinem Schaltjahr']+=1
         o.append(x); n[t]+=1
     key=KEY(k); out[key]=[{'typ':'seite','seitenzahl':s.get('fol') or ', '.join(filter(None,s.get('seitenzahl') or []))},*o]

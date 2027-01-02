@@ -7,6 +7,7 @@
   "baende": [
    {
     "key": "FA29_124.1",
+    "lesung": "offen",
     "signatur": "FA 29/124.1",
     "titel": "Tauf-, Firm-, Ehe- und Sterbebuch (Nr. 55)",
     "art": "gemischt",
@@ -17,6 +18,7 @@
    },
    {
     "key": "FA29_124.2",
+    "lesung": "offen",
     "signatur": "FA 29/124.2",
     "titel": "Tauf-, Firm-, Ehe- und Sterbebuch (Nr. 56)",
     "art": "gemischt",
@@ -27,6 +29,7 @@
    },
    {
     "key": "FA29_124.3",
+    "lesung": "offen",
     "signatur": "FA 29/124.3",
     "titel": "Tauf-, Firm-, Ehe- und Sterbebuch (Nr. 57)",
     "art": "gemischt",
@@ -124,6 +127,8 @@
    },
    {
     "key": "FA29_126.5",
+    "prompt": "argon_jahrzeit.md",
+    "modell": "gemini-4-argon",
     "signatur": "FA 29/126.5",
     "titel": "Jahrzeitbuch (Nr. 53)",
     "art": "jahrzeit",
@@ -133,6 +138,8 @@
    },
    {
     "key": "FA29_126.6",
+    "prompt": "argon_jahrzeit.md",
+    "modell": "gemini-4-argon",
     "signatur": "FA 29/126.6",
     "titel": "Jahrzeitbuch (Nr. 48)",
     "art": "jahrzeit",
@@ -142,6 +149,8 @@
    },
    {
     "key": "FA29_126.7",
+    "prompt": "argon_jahrzeit.md",
+    "modell": "gemini-4-argon",
     "signatur": "FA 29/126.7",
     "titel": "Jahrzeitbuch (Nr. 49)",
     "art": "jahrzeit",
@@ -151,15 +160,19 @@
    },
    {
     "key": "FA29_126.8",
+    "prompt": "argon_jahrzeit.md",
+    "modell": "gemini-4-argon",
     "signatur": "FA 29/126.8",
     "titel": "Jahrzeitbuch (Nr. 54)",
     "art": "jahrzeit",
-    "jahre": "1830",
+    "jahre": "1830, Nachträge bis 1926",
     "pdf_seiten": 142,
     "record": "https://dls.staatsarchiv.lu.ch/p/record/1231880"
    },
    {
     "key": "FA29_127.1",
+    "prompt": "argon_jahrzeit.md",
+    "modell": "gemini-4-argon",
     "signatur": "FA 29/127.1",
     "titel": "Jahrzeitbuch (Nr. 35)",
     "art": "jahrzeit",
@@ -169,6 +182,8 @@
    },
    {
     "key": "FA29_127.2",
+    "prompt": "argon_jahrzeit.md",
+    "modell": "gemini-4-argon",
     "signatur": "FA 29/127.2",
     "titel": "Jahrzeitbuch (Nr. 50)",
     "art": "jahrzeit",

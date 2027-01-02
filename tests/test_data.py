@@ -55,7 +55,12 @@ class Data(unittest.TestCase):
         self.assertGreater(sum(x[2]==0 for x in t)/len(t),.93); self.assertGreater(sum(bool(x[2]) for x in q['ehe'])/len(q['ehe']),.75)
         two=[e for e in self.E.values() if e[1]==4 and e[0]=='t' and 1834<=e[6]<=1860]; self.assertGreater(sum(bool(e[16][10]) for e in two)/len(two),.8)
     def test_protected_years(self):
-        self.assertLess(max(e[6] or 0 for e in self.E.values()),1926)      # 100 years
+        self.assertLessEqual(max(e[6] or 0 for e in self.E.values()),1926)      # 100 years
+        import re
+        for i,e in self.E.items():                                              # an anniversary mass may name its year only in the text
+            if e[0]=='j': self.assertFalse([y for y in re.findall(r'(?<!\d)(19\d\d)(?!\d)',json.dumps([e[4],e[5],e[8],e[9],e[16]])) if int(y)>1926],i)
+        for f in (R/'readings').rglob('*.jsonl'):                                # nor may a reading that git would publish
+            if 'geschuetzt' not in f.parts and 'argon' in f.parts: self.assertNotRegex('\n'.join(json.loads(l)['raw'] for l in f.read_text().splitlines()),r'(?<!\d)19(2[7-9]|[3-9]\d)(?!\d)')
     def test_no_page_images(self):
         s=(R/'.gitignore').read_text(); self.assertIn('site/img/',s)
     def test_one_birth_one_burial(self):
