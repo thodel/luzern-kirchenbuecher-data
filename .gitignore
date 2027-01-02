@@ -5,3 +5,5 @@ __pycache__/
 ._*
 readings/.*.json
 readings/*/geschuetzt/
+# raw reading, kept out until later years are removed
+readings/zell/argon/zell_19jh.jsonl

@@ -12638,7 +12638,21 @@
 "luterneren": "Luthern",
 "etiswilshabitans": "Ettiswil",
 "basilea": "Basel",
-"berna": "Bern"
+"berna": "Bern",
+"stanz": "Stans",
+"stanzcunterw": "Stans",
+"herderen": "Herdern",
+"oberwiler": "Oberwil",
+"oberwilen": "Oberwil",
+"menzikon": "Menziken",
+"bevitard": "Bévilard",
+"bischofzel": "Bischofszell",
+"geralfingen": "Gerlafingen",
+"gerlafingen": "Gerlafingen",
+"ausersihl": "Aussersihl",
+"hotingen": "Hottingen",
+"kldietwil": "Dietwil",
+"langnauamtsignau": "Langnau im Emmental"
 },
 "staedte": [
 "Basel",
@@ -12731,5 +12745,19 @@
 "Armenhaus",
 "Armenh"
 ]
-}
+},
+"frueher": [
+[
+"Aussersihl",
+"ZH"
+],
+[
+"Hottingen",
+"ZH"
+],
+[
+"Gerlafingen",
+"SO"
+]
+]
 }

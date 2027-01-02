@@ -41,8 +41,8 @@ def gemeinde(x):
     col=C[x['k']][0]; n=sum(col.values()); von=col.get('heimat',0)/n; names=[x['n']]
     k=x['k'].replace('-','')
     if k in ALIAS: return ALIAS[k]
-    m=re.match(r'(.{3,}?)[ ,]*\(?\b(?:K[at]?n?t?|Kanton|C[at]?n?t?|Cantons?|Bez)\b\.? ',x['n']+' ')                 # «Schwanden Kt. Glarus»
-    if m and key(m[1]) in {**CH,**LU}: return {**LU,**CH}[key(m[1])]
+    m=re.match(r'(.{3,}?)[ ,]*\(?\b(?:K[at]?n?t?|C[at]?n?t?|[CK]anton(?:is|[es])?|Bez|District)\b\.? ',x['n']+' ',re.I)                 # «Schwanden Kt. Glarus»
+    if m and key(m[1]) in {**CH,**LU,**ALIAS}: return {**LU,**CH,**ALIAS}[key(m[1])]
     if k in LU: return LU[k] if von>=.2 or not forms(x['n'])&set(HOMEF) else None
     if von>=.5 and len(k)>=5:
         H=[v for q,v in LU.items() if q.startswith(k)]
@@ -85,6 +85,10 @@ if __name__=='__main__':
         if o['typ']!='f' or o['gem']: continue
         F=forms(o['n']); s=max(F,key=len,default='')
         if stems(o['n'])&known or F&known or len(s)>=5 and any(f.startswith(s) for f in known) or len(s)>=7 and any(abs(len(f)-len(s))<=1 and lev(f,s)<=1 for f in long): o['gem'],o['wie']=HOME,'stamm'; o.pop('auch',None); st['stamm']+=1; st['offen']-=1
-    for x in M.values(): x['p']=sorted(x['p']); x['f']=x['f'][:10]
+    KT=collections.defaultdict(set)
+    for n,c in G['gemeinden']+G['frueher']: KT[key(re.sub(' am .*| an der .*| im .*','',n))].add(c)
+    for x in M.values():
+        x['p']=sorted(x['p']); x['f']=x['f'][:10]; c=KT.get(key(x['n']),())
+        if len(c)==1 and c!={'LU'}: x['kt']=next(iter(c))                                                    # canton, where the name is unambiguous
     out.sort(key=lambda x:-len(x['p'])); (ROOT/'site/data/places.json').write_text(json.dumps(out,ensure_ascii=False,separators=(',',':')))
     print(len(M),'Gemeinden;',dict(st)); print({' / '.join(k):n for k,n in test.most_common(14)})

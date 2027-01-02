@@ -567,4 +567,8 @@ table.scores { margin: 8px 0 18px; }
 .treeform { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 6px; }
 .treeform input { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 7px 11px; min-width: 220px; }
 .treeform .seg { align-self: center; }
-.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.farms { border-top: 1px solid var(--line); }
+.farms:last-child { border-bottom: 1px solid var(--line); }
+.farms summary { padding: 10px 2px; cursor: pointer; font-weight: 600; }
+.farms summary small { font-weight: 400; }
+.farms > div { padding: 0 2px 14px; }

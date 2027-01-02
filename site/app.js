@@ -223,21 +223,33 @@ async function vPlaces(k) {
   if (k) {
     const x = L.find(z => z.k === k || z.a?.includes(k)); if (!x) return nf();
     const J = await load("gericht").catch(() => ({ rows: [], places: {} }));
-    app.innerHTML = `<div class="lnav"><a href="#/places">← ${T("Orte", "Places")}</a></div><h1>${esc(x.n)}</h1><p class="muted">${x.f.length > 1 ? T("Schreibungen: ", "Spellings: ") + x.f.map(esc).join(", ") : ""}</p>${where(x)}${court(J, x.k)}<div class="list">${x.p.map(i => IX.get(i)).sort((a, b) => (a[Y0] || 9999) - (b[Y0] || 9999)).slice(0, 400).map(p => prow(p, vs)).join("")}</div>${x.p.length > 400 ? `<p class="muted">${T("Gezeigt sind die ersten 400.", "Showing the first 400.")}</p>` : ""}`;
+    app.innerHTML = `<div class="lnav"><a href="#/places">← ${T("Orte", "Places")}</a></div><h1>${esc(x.n)}${x.kt ? ` <small class="muted">${x.kt}</small>` : ""}</h1><p class="muted">${x.f.length > 1 ? T("Schreibungen: ", "Spellings: ") + x.f.map(esc).join(", ") : ""}</p>${where(x)}${court(J, x.k)}<div class="list">${x.p.map(i => IX.get(i)).sort((a, b) => (a[Y0] || 9999) - (b[Y0] || 9999)).slice(0, 400).map(p => prow(p, vs)).join("")}</div>${x.p.length > 400 ? `<p class="muted">${T("Gezeigt sind die ersten 400.", "Showing the first 400.")}</p>` : ""}`;
     return;
   }
-  const n1 = x => `<li><a href="#/places/${encodeURIComponent(x.k)}">${esc(x.n)}</a> <small>${num(x.p.length)}</small></li>`, ul = l => `<ul class="cols">${l.map(n1).join("")}</ul>`;
+  const n1 = x => `<li><a href="#/places/${encodeURIComponent(x.k)}">${esc(x.n)}</a>${x.kt ? ` <small class="muted">${x.kt}</small>` : ""} <small>${num(x.p.length)}</small></li>`, ul = l => `<ul class="cols">${l.map(n1).join("")}</ul>`;
   app.innerHTML = `<h1>${T("Orte", "Places")}</h1><p class="intro">${T("Wohnorte und Heimatorte, wie sie in den gelesenen Einträgen stehen, mit der Zahl der Personen. Gemeinden und Pfarreien stehen getrennt von Höfen und Flurnamen; diese sind nach Gemeinde geordnet, soweit sich das bestimmen lässt.", "Places of residence and origin as given in the entries read, with the number of persons. Municipalities and parishes are kept apart from farms and field names; these are arranged by municipality as far as it can be determined.")}</p>
-  <div class="filters"><input id="pq" type="search" placeholder="${T("Hof oder Ort filtern", "Filter farm or place")}" aria-label="${T("Hof oder Ort filtern", "Filter farm or place")}"></div><p class="small" id="pj"></p><div id="pl"></div>`;
+  <div class="filters"><input id="pq" type="search" placeholder="${T("In allen Orten, Höfen und Flurnamen suchen", "Search all places, farms and field names")}" aria-label="${T("In allen Orten, Höfen und Flurnamen suchen", "Search all places, farms and field names")}"></div><div id="pl"></div>`;
+  const hit = (x, q) => x.f.some(f => fold(f).includes(q)) || fold(x.n).includes(q);
   const draw = q => {
-    const V = L.filter(x => q ? x.f.some(f => fold(f).includes(q)) || fold(x.n).includes(q) : x.typ !== "f" || x.p.length > 1), G = V.filter(x => x.typ === "g"), R = V.filter(x => x.typ === "r"), F = V.filter(x => x.typ === "f"), by = new Map();
+    const V = L.filter(x => q ? hit(x, q) : x.typ !== "f" || x.p.length > 1), G = V.filter(x => x.typ === "g"), R = V.filter(x => x.typ === "r"), F = V.filter(x => x.typ === "f"), by = new Map();
     for (const x of F) by.set(x.gem, [...(by.get(x.gem) || []), x]);
     const home = "Luthern", ks = [...by.keys()].sort((a, b) => (b === home) - (a === home) || !a - !b || a.localeCompare(b, "de"));
-    const sec = (id, t, l, note) => l.length ? `<h3 id="${id}">${t} <small class="muted">${num(l.length)}</small></h3>${note ? `<p class="small muted">${note}</p>` : ""}${ul(l)}` : "";
-    $("#pl").innerHTML = (G.length || R.length ? `<h2>${T("Gemeinden und Pfarreien", "Municipalities and parishes")}</h2>${ul(G)}${sec("pl-r", T("Kantone, Länder, Regionen", "Cantons, countries, regions"), R)}` : "")
-      + (F.length ? `<h2 id="pl-f">${T("Höfe und Flurnamen", "Farms and field names")}</h2>${q ? "" : `<p class="small muted">${T("Gezeigt sind Namen mit mindestens zwei Personen; die Suche findet alle.", "Names with at least two persons are shown; the search finds all.")}</p>`}${ks.map(g => g ? sec("pl-" + encodeURIComponent(g), esc(g), by.get(g)) : sec("pl-0", T("Gemeinde nicht bestimmt", "Municipality not determined"), by.get(g), T("Die Einträge nennen keine Gemeinde, und die heutige Landeskarte kennt den Namen in Luthern nicht. Viele dieser Höfe und Häuser dürften in Luthern gelegen haben.", "The entries name no municipality, and today’s national map does not have the name at Luthern. Many of these farms and houses probably lay in Luthern."))).join("")}` : "") || `<p class="empty">${T("nichts gefunden", "nothing found")}</p>`;
-    $("#pj").innerHTML = F.length ? `${T("Höfe und Flurnamen in", "Farms and field names in")}: ${ks.map(g => `<button class="linkbtn" data-to="pl-${g ? encodeURIComponent(g) : 0}">${g ? esc(g) : T("nicht bestimmt", "not determined")}</button>`).join(" · ")}` : "";
-    $$("#pj button").forEach(b => b.onclick = () => { const h = document.getElementById(b.dataset.to); window.scrollTo({ top: h.getBoundingClientRect().top + scrollY - document.querySelector("header").offsetHeight - 12 }); });
+    const reg = R.length ? `<h3>${T("Kantone, Länder, Regionen", "Cantons, countries, regions")} <small class="muted">${num(R.length)}</small></h3>${ul(R)}` : "";
+    const gname = g => g ? esc(g) : T("Gemeinde nicht bestimmt", "Municipality not determined");
+    $("#pl").innerHTML = (G.length || R.length ? `<h2>${T("Gemeinden und Pfarreien", "Municipalities and parishes")}</h2>${ul(G)}${reg}` : "")
+      + (F.length ? `<h2>${T("Höfe und Flurnamen", "Farms and field names")}</h2>${ks.map((g, i) => `<details class="farms" data-i="${i}"><summary>${gname(g)} <small class="muted">${num(by.get(g).length)} ${q ? T("Treffer", "found") : by.get(g).length === 1 ? T("Name", "name") : T("Namen", "names")}</small></summary><div></div></details>`).join("")}` : "") || `<p class="empty">${T("nichts gefunden", "nothing found")}</p>`;
+    // a list is drawn when it is opened; its own search covers all names of the municipality
+    $$("#pl details.farms").forEach(d => {
+      const g = ks[+d.dataset.i], box = d.querySelector("div"), all = q ? by.get(g) : L.filter(x => x.typ === "f" && x.gem === g);
+      const fill = f => { const l = f ? all.filter(x => hit(x, f)) : by.get(g); box.querySelector(".fl").innerHTML = l.length ? ul(l) : `<p class="empty">${T("nichts gefunden", "nothing found")}</p>`; };
+      d.ontoggle = () => {
+        if (!d.open || box.firstChild) return;
+        const lab = g ? T(`Höfe und Flurnamen in ${g} suchen`, `Search farms and field names in ${g}`) : T("Namen ohne bestimmte Gemeinde suchen", "Search names without municipality");
+        box.innerHTML = `${g ? "" : `<p class="small muted">${T("Die Einträge nennen keine Gemeinde, und die heutige Landeskarte kennt den Namen in Luthern nicht. Viele dieser Höfe und Häuser dürften in Luthern gelegen haben.", "The entries name no municipality, and today’s national map does not have the name at Luthern. Many of these farms and houses probably lay in Luthern.")}</p>`}${q ? "" : `<div class="filters"><input type="search" placeholder="${esc(lab)}" aria-label="${esc(lab)}"></div>${all.length > by.get(g).length ? `<p class="small muted">${T("Gezeigt sind Namen mit mindestens zwei Personen; die Suche findet alle", "Names with at least two persons are shown; the search finds all")} ${num(all.length)}.</p>` : ""}`}<div class="fl"></div>`;
+        const inp = box.querySelector("input"); if (inp) inp.oninput = e => fill(fold(e.target.value.trim())); fill("");
+      };
+      if (q) d.open = true;
+    });
   };
   $("#pq").oninput = e => draw(fold(e.target.value.trim())); draw("");
 }

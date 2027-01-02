@@ -59,13 +59,16 @@ class Data(unittest.TestCase):
         import re
         for i,e in self.E.items():                                              # an anniversary mass may name its year only in the text
             if e[0]=='j': self.assertFalse([y for y in re.findall(r'(?<!\d)(19\d\d)(?!\d)',json.dumps([e[4],e[5],e[8],e[9],e[16]])) if int(y)>1926],i)
-        for f in (R/'readings').rglob('*.jsonl'):                                # nor may a reading that git would publish
+        import subprocess
+        G=subprocess.run(['git','-C',str(R),'ls-files','-co','--exclude-standard','readings'],capture_output=True,text=True,check=True).stdout.split(); self.assertGreater(len(G),5)
+        for f in (R/g for g in G if g.endswith('.jsonl')):                                # nor may a reading that git would publish
             if 'geschuetzt' not in f.parts and 'argon' in f.parts: self.assertNotRegex('\n'.join(json.loads(l)['raw'] for l in f.read_text().splitlines()),r'(?<!\d)19(2[7-9]|[3-9]\d)(?!\d)')
     def test_places(self):
         L=D('places'); N={x['n']:x for x in L if x['typ']=='g'}; F={x['n']:x for x in L if x['typ']=='f'}; ks=[k for x in L for k in(x['k'],*x.get('a',[]))]
         self.assertEqual(len(ks),len(set(ks)))
         for n in('Luthern','Hergiswil','Zell','Willisau Land','Fischbach'): self.assertIn(n,N); self.assertNotIn(n,F)
         for n in('Hirsenegg','Ellbach','Moos','Guggi','Heimberg'): self.assertEqual(F[n]['gem'],'Luthern',n)
+        self.assertEqual(N['Stans']['kt'],'NW'); self.assertFalse([x['n'] for x in L if x['n'].startswith('Stanz')])
         for x in L:
             self.assertTrue(all(p in self.P for p in x['p']))
             if x['typ']=='f': self.assertEqual(bool(x['gem']),bool(x['wie'])); self.assertTrue(not x['gem'] or x['gem'] in N or x['gem']=='Willisau',x['n'])
