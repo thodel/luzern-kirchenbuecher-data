@@ -368,17 +368,24 @@ for L in CG.values():
                     o=persons[p].setdefault('ml',[]); z=[q,'möglich','Elternpaar der Taufe und Paar im Eherodel haben dieselben vier Namen'+('' if len(Q)==1 else f'; {len(Q)} solche Paare')]
                     if z not in o: o.append(z); pl+=1
 # ---------- places ----------
-PC=collections.defaultdict(lambda:[collections.Counter(),set()])
+PC=collections.defaultdict(lambda:[collections.Counter(),set()]); COL=collections.defaultdict(collections.Counter); MIT=collections.defaultdict(collections.Counter)      # column a place stands in; places named along with it
 def pkey(s):
     s=re.sub(r"^(auf'?m|auf der|auf dem|auf|in der|im|in|zu|bei|an der|am|ob|unter|zum|zur|v|von)\s+",'',s.strip(),flags=re.I); return s
 for m in M:
-    for w in (m['w'],m['o'],BY[m['e']]['ort'] if m['r'] in('kind','vater','mutter') and m['e'] in BY else ''):
-        for x in re.split(r'[,;]| bei | im | in (?=[A-ZÄÖÜ])',w or ''):
+    for c,w in (('wohnort',m['w']),('heimat',m['o']),('ort',BY[m['e']]['ort'] if m['r'] in('kind','vater','mutter') and m['e'] in BY else '')):
+        ks=[]
+        for x in re.split(r'[,;]| bei | im | in (?=[A-ZÄÖÜ])| (?=(?:Paroch|Pfarrei|Pfr\.|Gde|Gmd)[a-zæ]*\.? )',w or ''):
+            x=re.sub(r'^\s*(in )?(Paroch[a-zæ]*|Pfarrei|Pfr|Gde|Gmd)\.? (?=\S)','',x,flags=re.I); x=x.strip(); x=x[:1].upper()+x[1:] if c=='heimat' else x
             x=pkey(x); x=re.sub(r'^(K|Kg|Kh|KG|Kt|Ct|Gh|Bez|Amt)\.? .*','',x).strip(' .')
             k=re.sub(r'(.)\1',r'\1',base(x).replace('th','t').replace('y','i').replace('ck','k')).replace(' ','')
-            if len(k)>3 and re.match('[A-ZÄÖÜ]',x): PC[k][0][x]+=1; PC[k][1].add(pid[m['id']])
+            if re.match(r'paroch|pfarrgen',k): continue                                   # «Parochiani»: people of the parish, no place
+            if (len(k)>3 or len(k)==3 and not re.search(re.escape(x)+r'\.',w) or k=='ei') and re.match('[A-ZÄÖÜ]',x): PC[k][0][x]+=1; PC[k][1].add(pid[m['id']]); COL[k][c]+=1; ks.append(k)
+        for a in ks:
+            for b in ks:
+                if a!=b: MIT[a][b]+=1
 places=[{'k':k,'n':c.most_common(1)[0][0],'f':[a for a,_ in c.most_common(6)],'p':sorted(s)} for k,(c,s) in PC.items()]
 places.sort(key=lambda x:-len(x['p']))
+json.dump({k:[COL[k],MIT[k]] for k in PC},(ROOT/'readings/.orte.json').open('w'))
 # ---------- output ----------
 O=ROOT/'site/data'
 def out(n,o): (O/n).write_text(json.dumps(o,ensure_ascii=False,separators=(',',':'))); print(n,(O/n).stat().st_size//1024,'KB')

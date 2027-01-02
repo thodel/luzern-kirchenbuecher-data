@@ -18,6 +18,8 @@ Seite: https://thodel.github.io/luzern-kirchenbuecher-data/ (ohne Seitenbilder: 
 | `scripts/normalize.py` | Mehrfachaufnahmen zusammenlegen, fehlende Jahre ableiten |
 | `scripts/genealogie.py` | Stammbäume ab drei Generationen; ergänzte Verbindungen mit Stufe und Probe → `genealogy.json` |
 | `scripts/build_data.py`, `link_vs.py`, `finish.py` | Personen, Familien, Orte, Gegenproben, Treffer in Vernetzte Schweiz → `site/data/` |
+| `scripts/orte.py` | trennt Gemeinden von Höfen und Flurnamen und ordnet diese einer Gemeinde zu, mit Angabe des Grunds |
+| `scripts/flurnamen_holen.py` | Flurnamen mit Gemeinde (swissNAMES3D, © swisstopo; Grenzen von 2000) → `config/ref/flurnamen.csv` |
 | `scripts/link_gericht.py` | Berner Gerichtseinträge, die Luthern nennen (Orte, keine Personen) → `gericht.json` |
 | `scripts/alles.sh <vernetzte-schweiz> <vernetzte-vormoderne>` | alles nacheinander, mit Tests |
 | `strategie/plan.md` | Wochenablauf, offene Fragen |
